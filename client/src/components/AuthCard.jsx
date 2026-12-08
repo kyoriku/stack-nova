@@ -1,7 +1,7 @@
 import GoogleLoginButton from './GoogleLoginButton';
 
 // Shared shell for the log in and sign up pages
-export const AuthCard = ({ title, subtitle, googleText, returnPath, children, footer }) => (
+export const AuthCard = ({ title, subtitle, googleText, returnPath, children, footer, note }) => (
   <div className="max-w-sm mx-auto py-4 sm:py-8">
     <header className="mb-6 text-center">
       <h1 className="page-title">{title}</h1>
@@ -21,5 +21,6 @@ export const AuthCard = ({ title, subtitle, googleText, returnPath, children, fo
     </div>
 
     <p className="mt-5 text-center text-sm text-gray-600 dark:text-gray-400">{footer}</p>
+    {note && <p className="mt-3 text-center text-xs text-gray-500 dark:text-gray-400">{note}</p>}
   </div>
 );

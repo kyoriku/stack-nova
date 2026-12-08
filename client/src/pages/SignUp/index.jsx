@@ -53,6 +53,7 @@ const Signup = () => {
         googleText="Sign up with Google"
         returnPath={returnPath}
         footer={<>Already have an account? <Link to="/login" state={location.state} className="link">Log in</Link></>}
+        note={<>By signing up, you agree to the <Link to="/terms" className="link">Terms of Use</Link> and <Link to="/privacy" className="link">Privacy Policy</Link>.</>}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
