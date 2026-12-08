@@ -23,9 +23,9 @@ Rules: work on `update/postgres-migration`, don't push or merge until cutover, d
 - [x] Seed runs on Postgres
 - [x] API smoke test on seeded Postgres: mixed-case signup/login, case-insensitive duplicate username/email rejected, profile by other-case URL, UUID guards return 404, slug collisions get -1/-2, update ignores injected `user_id`/`id`, comment CRUD, sitemap, health
 - [x] Copy script tested end to end from old local MySQL dev data into a scratch Postgres DB (verification passed, rerun refused)
-- [ ] Owner loads a copy of prod into local MySQL (`stacknova_db`, dropped and recreated first)
-- [ ] Copy script `--check` passes against the prod copy (no case collisions, no orphans)
-- [ ] Copy script runs and verifies
+- [x] Owner dumped prod (`~/Downloads/stacknova-prod.sql`, 2026-12-07; keep until cutover is done) and it's loaded into local MySQL `stacknova_db`
+- [x] Copy script `--check` passes against the prod copy: 14 users / 51 posts / 50 comments, no case collisions, no orphans, no stray columns, no emails with uppercase
+- [x] Copy script ran into local Postgres `stacknova_db` and verification passed
 - [ ] Browser checks against Postgres:
   - [ ] Email/password login, including a mixed-case email
   - [ ] Google OAuth (owner signs in; set `CLIENT_URL=http://localhost:5173` first)
@@ -40,7 +40,7 @@ Rules: work on `update/postgres-migration`, don't push or merge until cutover, d
 ## Local setup
 - Postgres: Homebrew `postgresql@17` on localhost:5432, trust auth, user `austin`
 - `server/.env.development` (gitignored) points `DB_*` at local Postgres; the old MySQL credentials are kept there as comments
-- Local `stacknova_db` in Postgres currently holds seed + smoke-test data: drop and recreate it before the copy
+- Local `stacknova_db` in Postgres holds the prod copy (browser checks will add test rows)
 - MySQL: Homebrew `mysql` (start with `brew services run mysql`)
 - Client dev server runs on port 5173 (3000 is used by another project); see `.claude/launch.json` (gitignored)
 
