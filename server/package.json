@@ -35,7 +35,6 @@
     "sitemap": "^8.0.0"
   },
   "devDependencies": {
-    "mysql2": "^3.26.1",
     "nodemon": "^3.0.2"
   },
   "overrides": {

@@ -2,7 +2,7 @@
 
 A software engineer community platform where developers ask questions, share knowledge, and engage in technical discussions.
 
-**[Live Site](https://stacknova.ca)** | **Tech Stack:** React, Node.js, Express, MySQL, Redis, Tailwind CSS
+**[Live Site](https://stacknova.ca)** | **Tech Stack:** React, Node.js, Express, PostgreSQL, Redis, Tailwind CSS
 
 **Key Features:** HTTP-only cookie authentication • Markdown with syntax highlighting • Redis caching • Search • Light/dark modes • Rate limiting & XSS prevention
 
@@ -17,7 +17,7 @@ A software engineer community platform where developers ask questions, share kno
 [![React Query](https://img.shields.io/badge/React%20Query-FF4154.svg?style=for-the-badge&logo=react-query&logoColor=white)](https://tanstack.com/query/latest/docs/framework/react/installation)
 [![Node.js](https://img.shields.io/badge/Node.js-339933.svg?style=for-the-badge&logo=Node.js&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-000000.svg?style=for-the-badge&logo=Express&logoColor=white)](https://expressjs.com/)
-[![MySQL](https://img.shields.io/badge/MySQL-4479A1.svg?style=for-the-badge&logo=MySQL&logoColor=white)](https://www.mysql.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1.svg?style=for-the-badge&logo=PostgreSQL&logoColor=white)](https://www.postgresql.org/)
 [![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7.svg?style=for-the-badge&logo=Sequelize&logoColor=white)](https://sequelize.org/)
 [![Redis](https://img.shields.io/badge/Redis-DC382D.svg?style=for-the-badge&logo=Redis&logoColor=white)](https://redis.io/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF.svg?style=for-the-badge&logo=Vite&logoColor=white)](https://vite.dev/guide/)
@@ -54,7 +54,7 @@ A software engineer community platform where developers ask questions, share kno
 - Helmet.js security headers
 
 **Database**
-- MySQL with Sequelize ORM
+- PostgreSQL with Sequelize ORM
 - Models: User, Post, Comment with associations
 - UUID primary keys
 - Indexed queries (email, slug, user_id, post_id)
@@ -102,12 +102,14 @@ To run this project locally:
     npm install
     ```
 
-4. Create a `.env` file in the server directory
+4. Create a `.env.development` file in the server directory
     ```bash
     # Database Configuration
     DB_NAME='stacknova_db'
-    DB_USER='your_MySQL_username'
-    DB_PASSWORD='your_MySQL_password'
+    DB_USER='your_postgres_username'
+    DB_PASSWORD='your_postgres_password'
+    DB_HOST='localhost' # optional, defaults to localhost
+    DB_PORT='5432'      # optional, defaults to 5432
     
     # Session Configuration
     SESSION_SECRET='your_session_secret' # Generate using: openssl rand -hex 32
@@ -129,8 +131,7 @@ To run this project locally:
 
 5. Set up the database
     ```bash
-    mysql -u root -p
-    source db/schema.sql
+    psql -d postgres -f server/db/schema.sql
     ```
 
 6. Set up Redis (required for sessions and caching)
