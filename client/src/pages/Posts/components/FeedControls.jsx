@@ -24,7 +24,9 @@ export const FeedControls = ({ filter, sort, onFilterChange, onSortChange, count
       </div>
 
       <p role="status" aria-live="polite" className="meta">
-        {count} {count === 1 ? 'post' : 'posts'}
+        {count == null
+          ? <span className="inline-block h-3.5 w-14 align-middle rounded bg-gray-200 dark:bg-gray-800 animate-pulse" aria-label="Loading" />
+          : `${count} ${count === 1 ? 'post' : 'posts'}`}
       </p>
     </div>
 
