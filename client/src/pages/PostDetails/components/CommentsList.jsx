@@ -6,7 +6,8 @@ export const CommentsList = ({
   currentUserId,
   onEditComment,
   onDeleteComment,
-  isEditingComment
+  isEditingComment,
+  highlightedId = null
 }) => {
   const [sortBy, setSortBy] = useState('oldest');
   const count = comments.length;
@@ -53,6 +54,7 @@ export const CommentsList = ({
               onEdit={onEditComment}
               onDelete={onDeleteComment}
               isEditingAny={isEditingComment !== null}
+              highlighted={String(comment.id) === highlightedId}
             />
           ))}
         </div>

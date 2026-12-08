@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -56,6 +56,41 @@ const PostDetails = () => {
       queryClient.invalidateQueries({ queryKey: ['post', slug] });
     }
   }, [slug, location.state, queryClient]);
+
+  // Deep links like /post/slug#comment-<id> (from profile pages). Comments
+  // arrive with the post, after the browser's own hash scroll would have run,
+  // so scroll once the post is loaded. Handled once per navigation so
+  // refetches after commenting don't jump the page again.
+  const [highlightedCommentId, setHighlightedCommentId] = useState(null);
+  const handledHashRef = useRef(null);
+
+  useEffect(() => {
+    const match = /^#comment-([\w-]+)$/.exec(location.hash);
+    if (!post || !match) return;
+
+    const navKey = `${location.key}${location.hash}`;
+    if (handledHashRef.current === navKey) return;
+
+    const commentId = match[1];
+    if (!post.comments?.some((c) => String(c.id) === commentId)) {
+      // Comment was deleted: land at the top of the post.
+      handledHashRef.current = navKey;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const el = document.getElementById(`comment-${commentId}`);
+    if (!el) return;
+    handledHashRef.current = navKey;
+    el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    setHighlightedCommentId(commentId);
+  }, [post, location.hash, location.key]);
+
+  useEffect(() => {
+    if (highlightedCommentId === null) return;
+    const timer = setTimeout(() => setHighlightedCommentId(null), 2500);
+    return () => clearTimeout(timer);
+  }, [highlightedCommentId]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -202,6 +237,7 @@ const PostDetails = () => {
         onEditComment={handleCommentEdit}
         onDeleteComment={handleDeleteClick}
         isEditingComment={editingCommentId}
+        highlightedId={highlightedCommentId}
       />
 
       {isAuthenticated ? (

@@ -5,11 +5,15 @@ import { usePrefetchUserProfile } from '../hooks/usePrefetchUserProfile';
 import { ResponsiveDate } from '../../../components/ResponsiveDate';
 import { Avatar } from '../../../components/Avatar';
 
-export const CommentItem = ({ comment, currentUserId, onEdit, onDelete, isEditingAny }) => {
+export const CommentItem = ({ comment, currentUserId, onEdit, onDelete, isEditingAny, highlighted = false }) => {
   const prefetchUserProfile = usePrefetchUserProfile();
 
   return (
-    <article className="px-5 py-5 sm:px-6">
+    <article
+      id={`comment-${comment.id}`}
+      className={`scroll-mt-20 px-5 py-5 sm:px-6 transition-[background-color,box-shadow] duration-700
+        ${highlighted ? 'bg-blue-50 shadow-[inset_3px_0_0_var(--color-blue-500)] dark:bg-blue-950/40' : ''}`}
+    >
       <div className="mb-2 flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2 meta">
           <Avatar name={comment.user.username} />
