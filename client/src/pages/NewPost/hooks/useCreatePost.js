@@ -5,7 +5,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { POST_LIMITS } from '../constants';
 import { validateCodeBlocks } from '../utils';
 import { apiFetch } from '../../../utils/apiFetch';
-import { draftKey, clearDraft } from '../utils/draft';
+import { draftKey, clearDraft } from '../../../utils/postDraft';
 
 export const useCreatePost = () => {
   const [error, setError] = useState('');

@@ -202,103 +202,53 @@ const MarkdownEditor = ({
 }) => {
   const [showPreview, setShowPreview] = useState(false);
 
-  if (!preview) {
-    return (
-      <textarea
-        id={id}
-        aria-labelledby={ariaLabelledBy}
-        value={content}
-        onChange={(e) => onChange(e.target.value)}
-        rows={rows}
-        className="[field-sizing:content] w-full px-4 py-3 rounded-xl
-                 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm
-                 text-gray-900 dark:text-gray-100 
-                 border-2 border-gray-200 dark:border-gray-700
-                 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400
-                 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
-                 disabled:opacity-50 disabled:cursor-not-allowed
-                 font-mono text-sm
-                 min-h-[6rem]
-                 shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                 placeholder:text-gray-500 dark:placeholder:text-gray-400
-                 transition-all duration-200"
-        placeholder={placeholder}
-        disabled={disabled}
-      />
-    );
-  }
+  const textarea = (
+    <textarea
+      id={id}
+      aria-labelledby={ariaLabelledBy}
+      value={content}
+      onChange={(e) => onChange(e.target.value)}
+      rows={rows}
+      style={preview ? { minHeight } : undefined}
+      className="input [field-sizing:content] min-h-[6rem] px-4 py-3 font-mono text-sm leading-6 resize-y"
+      placeholder={placeholder}
+      disabled={disabled}
+      required
+      aria-required="true"
+    />
+  );
+
+  if (!preview) return textarea;
+
+  const tabClass = (active) =>
+    `px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer transition-colors
+     ${active
+      ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
+      : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'}`;
 
   return (
     <div className="w-full">
-      {/* New pill-style tabs */}
-      <div className="inline-flex items-center gap-2 bg-gray-200 dark:bg-gray-700/50 p-2 rounded-full mb-2">
-        <button
-          type="button"
-          onClick={() => setShowPreview(false)}
-          className={`px-6 py-2 rounded-full font-semibold transition-all cursor-pointer text-sm
-            ${!showPreview 
-              ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.1)]' 
-              : 'bg-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-            }`}
-        >
+      <div role="group" aria-label="Editor mode" className="inline-flex p-0.5 mb-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+        <button type="button" aria-pressed={!showPreview} onClick={() => setShowPreview(false)} className={tabClass(!showPreview)}>
           Write
         </button>
-        <button
-          type="button"
-          onClick={() => setShowPreview(true)}
-          className={`px-6 py-2 rounded-full font-semibold transition-all cursor-pointer text-sm
-            ${showPreview 
-              ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.1)]' 
-              : 'bg-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-            }`}
-        >
+        <button type="button" aria-pressed={showPreview} onClick={() => setShowPreview(true)} className={tabClass(showPreview)}>
           Preview
         </button>
       </div>
 
-      <div className="relative">
-        {showPreview ? (
-          <div
-            style={{ minHeight }}
-            className={previewClassName || `p-4 mb-4.5 sm:p-6 max-w-none 
-                       bg-gradient-to-br from-white to-gray-50/50 
-                       dark:from-gray-800 dark:to-gray-800/50
-                       rounded-xl
-                       border-2 border-gray-200 dark:border-gray-700
-                       overflow-auto 
-                       shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                       font-sans text-[16px] leading-6 text-gray-900 dark:text-gray-100`}>
-            <MarkdownPreview content={content} showLineNumbers={showLineNumbers} />
-          </div>
-        ) : (
-          <textarea
-            id={id}
-            aria-labelledby={ariaLabelledBy}
-            value={content}
-            onChange={(e) => onChange(e.target.value)}
-            rows={rows}
-            style={{ minHeight }}
-            className="[field-sizing:content] w-full px-4 py-3
-                     bg-gradient-to-br from-white to-gray-50/50 
-                     dark:from-gray-800 dark:to-gray-800/50
-                     text-gray-900 dark:text-gray-100 
-                     border-2 border-gray-200 dark:border-gray-700
-                     rounded-xl
-                     focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 
-                     focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
-                     disabled:opacity-50 disabled:cursor-not-allowed
-                     shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                     font-mono text-sm
-                     resize-y
-                     placeholder:text-gray-500 dark:placeholder:text-gray-400
-                     transition-all duration-200"
-            placeholder={placeholder}
-            disabled={disabled}
-            required
-            aria-required="true"
-          />
-        )}
-      </div>
+      {showPreview ? (
+        <div
+          style={{ minHeight }}
+          className={previewClassName || `rounded-lg border border-gray-300 dark:border-gray-700
+                     bg-white dark:bg-gray-950 px-4 py-3 sm:px-5 overflow-auto
+                     leading-7 text-gray-800 dark:text-gray-200`}
+        >
+          {content.trim()
+            ? <MarkdownPreview content={content} showLineNumbers={showLineNumbers} />
+            : <p className="meta">Nothing to preview yet.</p>}
+        </div>
+      ) : textarea}
     </div>
   );
 };
