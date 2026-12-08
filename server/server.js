@@ -45,6 +45,22 @@ app.use(requestLogger);
 // Health checks (before session)
 app.use('/', healthRoutes);
 
+// Static files, before session and rate limiting: assets don't need a session
+// lookup and shouldn't count against a visitor's request limit
+if (isProd) {
+  const distPath = path.join(__dirname, '../client/dist');
+  app.use(faviconHeaders);
+  // Vite puts a content hash in every file name under /assets, so browsers can keep
+  // them for good. A missing one is a real 404, not the SPA's HTML.
+  app.use('/assets', express.static(path.join(distPath, 'assets'), {
+    immutable: true,
+    maxAge: '1y',
+    fallthrough: false
+  }));
+  // index: false so '/' goes through the catch-all and gets its meta tags
+  app.use(express.static(distPath, { index: false }));
+}
+
 // Initialize session (async)
 createSessionConfig(isProd).then((sessionConfig) => {
   app.use(session(sessionConfig));
@@ -59,15 +75,6 @@ createSessionConfig(isProd).then((sessionConfig) => {
   // Dev utilities
   if (!isProd) {
     app.use('/api/dev', require('./routes/devRoutes'));
-  }
-
-  // Asset headers
-  app.use(faviconHeaders);
-
-  // Static files
-  if (isProd) {
-    // index: false so '/' goes through the catch-all and gets its meta tags
-    app.use(express.static(path.join(__dirname, '../client/dist'), { index: false }));
   }
 
   // API routes
