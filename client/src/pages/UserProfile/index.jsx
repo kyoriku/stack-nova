@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useUserProfile } from './hooks/useUserProfile';
 import { usePrefetchPost } from '../../pages/Posts/hooks/usePrefetchPost';
-import { UserStats } from './components/UserStats';
 import { UserPosts } from './components/UserPosts';
 import { UserComments } from './components/UserComments';
 import { format } from 'date-fns';
@@ -74,7 +73,7 @@ const UserProfile = () => {
   const metaDescription = `${user.username}'s profile on StackNova. Member since ${userStats.memberSince}. ${userStats.totalPosts} posts and ${userStats.totalComments} comments.${postTitles ? ` Recent topics: ${postTitles.substring(0, 100)}${postTitles.length > 100 ? '...' : ''}` : ''}`;
 
   return (
-    <div className="max-w-4xl mx-auto pb-8">
+    <div className="max-w-3xl mx-auto pb-12">
       <SEO
         title={user.username}
         description={metaDescription}
@@ -85,12 +84,16 @@ const UserProfile = () => {
       />
 
       <header className="mb-8">
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1">
-          {user.username}
-        </h1>
+        <h1 className="page-title">{user.username}</h1>
+        <p className="mt-2 flex flex-wrap gap-x-2 meta">
+          <span>Joined {userStats.memberSince}</span>
+          <span aria-hidden="true">·</span>
+          <span>{userStats.totalPosts} {userStats.totalPosts === 1 ? 'post' : 'posts'}</span>
+          <span aria-hidden="true">·</span>
+          <span>{userStats.totalComments} {userStats.totalComments === 1 ? 'comment' : 'comments'}</span>
+        </p>
       </header>
 
-      <UserStats stats={userStats} />
       <UserPosts posts={user.posts || []} prefetchPost={prefetchPost} />
       <UserComments comments={user.comments || []} prefetchPost={prefetchPost} />
     </div>

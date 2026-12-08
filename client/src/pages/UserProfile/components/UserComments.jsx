@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare } from 'lucide-react';
 import { MarkdownPreview } from '../../../components/MarkdownEditor';
 import { Pagination } from '../../../pages/Posts/components/Pagination';
 import { ResponsiveDate } from '../../../components/ResponsiveDate';
 
 export const UserComments = ({ comments, prefetchPost }) => {
-  const ITEMS_PER_PAGE = 4;
+  const ITEMS_PER_PAGE = 5;
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState('newest');
   const [expandedComments, setExpandedComments] = useState(new Set());
@@ -58,129 +57,68 @@ export const UserComments = ({ comments, prefetchPost }) => {
 
   if (!comments?.length) {
     return (
-      <div className="mt-8">
-        <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-4">
-          Recent comments
-        </h2>
-
-        <div className="relative bg-gradient-to-br from-white to-gray-50/50 
-                      dark:from-gray-800 dark:to-gray-800/50
-                      rounded-2xl p-12 text-center
-                      border border-gray-200/60 dark:border-gray-700/60
-                      shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                      overflow-hidden">
-
-
-          <div className="relative z-10">
-            <div className="inline-flex items-center justify-center w-16 h-16 
-                          rounded-full bg-gradient-to-br from-gray-100 to-gray-200
-                          dark:from-gray-700 dark:to-gray-600 mb-4
-                          shadow-lg shadow-gray-900/5 dark:shadow-black/20">
-              <MessageSquare className="w-8 h-8 text-gray-400 dark:text-gray-500" />
-            </div>
-            <p className="text-gray-600 dark:text-gray-400">No comments yet</p>
-          </div>
-        </div>
-      </div>
+      <section>
+        <h2 className="section-title mb-3">Comments</h2>
+        <p className="card px-5 py-8 text-center meta">No comments yet.</p>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-4 mt-8">
-      <div className="flex justify-between items-center mb-4">
-        <h2 ref={headerRef} className="text-2xl font-black text-gray-900 dark:text-white">
-          Recent comments
-        </h2>
-
+    <section>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 ref={headerRef} className="section-title scroll-mt-20">Comments</h2>
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm
-                   border-2 border-gray-200 dark:border-gray-700 
-                   rounded-xl px-4 py-2 text-sm 
-                   text-gray-900 dark:text-gray-100 
-                   font-medium
-                   focus:outline-none focus:border-blue-500 dark:focus:border-blue-400
-                   focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
-                   shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                   transition-all duration-200 cursor-pointer"
+          className="input w-auto py-1.5 text-sm cursor-pointer"
+          aria-label="Sort comments"
         >
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
         </select>
       </div>
 
-      {paginatedComments.map((comment, index) => (
-        <div
-          key={comment.id}
-          // style={{
-          //   animation: 'fadeInUp 0.25s ease-out forwards',
-          //   animationDelay: `${index * 0.05}s`,
-          //   opacity: 0
-          // }}
-        >
-          <div className="relative bg-gradient-to-br from-white to-gray-50/50 
-                        dark:from-gray-800 dark:to-gray-800/50
-                        rounded-2xl p-4 sm:p-6
-                        border border-gray-200/60 dark:border-gray-700/60
-                        shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                        overflow-hidden">
+      <ul className="card divide-y divide-gray-200 dark:divide-gray-800">
+        {paginatedComments.map((comment) => {
+          const expanded = expandedComments.has(comment.id);
+          const truncated = comment.comment_text.length > comment.excerpt.length;
 
-            <div className="relative z-10">
-              {expandedComments.has(comment.id) ? (
-                <div className="text-gray-900 dark:text-gray-100 mb-4">
-                  <MarkdownPreview content={comment.comment_text} showLineNumbers={false} />
-                  <button
-                    onClick={() => toggleComment(comment.id)}
-                    className="text-sm px-3 py-1 rounded-lg
-                             text-blue-600 dark:text-blue-400
-                             hover:bg-blue-50 hover:text-blue-700 
-                             dark:hover:bg-blue-900/20 dark:hover:text-blue-500
-                             cursor-pointer transition-all duration-100 mt-2"
-                  >
-                    Show less
-                  </button>
-                </div>
-              ) : (
-                <div className="text-gray-900 dark:text-gray-100 mb-4">
-                  <p className="leading-relaxed">{comment.excerpt}</p>
-                  {comment.comment_text.length > comment.excerpt.length && (
-                    <button
-                      onClick={() => toggleComment(comment.id)}
-                      className="text-sm px-3 py-1 rounded-lg
-                               text-blue-600 dark:text-blue-400
-                               hover:bg-blue-50 hover:text-blue-700 
-                               dark:hover:bg-blue-900/20 dark:hover:text-blue-500
-                               cursor-pointer transition-all duration-100 mt-2"
-                    >
-                      Read more
-                    </button>
-                  )}
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                <span>on</span>
+          return (
+            <li key={comment.id} className="px-4 py-4 sm:px-5">
+              <div className="flex flex-wrap items-center gap-x-2 meta mb-2">
+                <span>On</span>
                 <Link
                   to={`/post/${comment.post.slug}`}
-                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
-                            dark:hover:text-blue-500 transition-colors duration-100"
+                  className="font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
                   onMouseEnter={() => prefetchPost(comment.post.slug)}
                   onFocus={() => prefetchPost(comment.post.slug)}
                 >
                   {comment.post.title}
                 </Link>
-                <span className="text-gray-400 dark:text-gray-500" aria-hidden="true">•</span>
-                <ResponsiveDate
-                  date={comment.createdAt}
-                  className="font-medium"
-                />
+                <span aria-hidden="true">·</span>
+                <ResponsiveDate date={comment.createdAt} />
               </div>
-            </div>
 
-          </div>
-        </div>
-      ))}
+              <div className="leading-7 text-gray-800 dark:text-gray-200">
+                {expanded
+                  ? <MarkdownPreview content={comment.comment_text} showLineNumbers={false} />
+                  : <p className="text-gray-600 dark:text-gray-400">{comment.excerpt}</p>}
+              </div>
+
+              {truncated && (
+                <button
+                  onClick={() => toggleComment(comment.id)}
+                  aria-expanded={expanded}
+                  className="link mt-1 text-sm font-medium cursor-pointer"
+                >
+                  {expanded ? 'Show less' : 'Read more'}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
       {comments.length > ITEMS_PER_PAGE && (
         <Pagination
@@ -189,19 +127,6 @@ export const UserComments = ({ comments, prefetchPost }) => {
           onPageChange={setCurrentPage}
         />
       )}
-
-      {/* <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style> */}
-    </div>
+    </section>
   );
 };
