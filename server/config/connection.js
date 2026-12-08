@@ -25,15 +25,20 @@ const poolConfig = {
 
 // Initialize database connection based on environment
 // Either using DATABASE_URL for Railway deployment or local credentials for development
+// SSL is on by default for DATABASE_URL; set DB_SSL=false if the server refuses SSL
+const useSsl = process.env.DB_SSL !== 'false';
+
 const sequelize = process.env.DATABASE_URL
   ? new Sequelize(process.env.DATABASE_URL, {
-    dialect: 'mysql',
-    dialectOptions: {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false
+    dialect: 'postgres',
+    dialectOptions: useSsl
+      ? {
+        ssl: {
+          require: true,
+          rejectUnauthorized: false
+        }
       }
-    },
+      : {},
     pool: poolConfig,                           // Add connection pool
     logging: shouldLog ? customLogger : false,  // Only log in development
     benchmark: shouldLog                        // Only benchmark in development
@@ -43,9 +48,9 @@ const sequelize = process.env.DATABASE_URL
     process.env.DB_USER,
     process.env.DB_PASSWORD,
     {
-      host: 'localhost',
-      dialect: 'mysql',
-      port: 3306,
+      host: process.env.DB_HOST || 'localhost',
+      port: Number(process.env.DB_PORT) || 5432,
+      dialect: 'postgres',
       pool: poolConfig,                           // Add connection pool
       logging: shouldLog ? customLogger : false,  // Only log in development
       benchmark: shouldLog                        // Only benchmark in development
@@ -53,7 +58,7 @@ const sequelize = process.env.DATABASE_URL
   );
 
 // Log which configuration is being used
-console.log(`Using ${process.env.DATABASE_URL ? 'Railway' : 'local'} MySQL configuration`);
+console.log(`Using ${process.env.DATABASE_URL ? 'Railway' : 'local'} Postgres configuration`);
 console.log(`Connection pool: max=${poolConfig.max}, min=${poolConfig.min}`);
 
 // Export Sequelize connection instance for use throughout the application

@@ -4,7 +4,7 @@ const seedUsers = require('./userSeeds');
 const seedPosts = require('./postSeeds');
 const seedComments = require('./commentSeeds');
 const sequelize = require('../config/connection');
-const redisService = require('../config/redis');
+const redisService = require('../config/redisCache');
 
 // Clear Redis cache before seeding data
 const clearRedisCache = async () => {

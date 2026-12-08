@@ -1,2 +1,2 @@
 DROP DATABASE IF EXISTS stacknova_db;
-CREATE DATABASE stacknova_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE stacknova_db ENCODING 'UTF8';
