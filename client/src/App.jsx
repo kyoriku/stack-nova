@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { RootLayout } from "./components/RootLayout";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
+import GuestRoute from "./components/GuestRoute";
 import Posts from "./pages/Posts";
 import Login from "./pages/Login";
 import Signup from "./pages/SignUp";
@@ -27,8 +28,13 @@ const router = createBrowserRouter([
         path: "user/:username",
         element: <UserProfileWrapper />
       },
-      { path: "login", element: <Login /> },
-      { path: "signup", element: <Signup /> },
+      {
+        element: <GuestRoute />,
+        children: [
+          { path: "login", element: <Login /> },
+          { path: "signup", element: <Signup /> },
+        ],
+      },
 
       // Protected routes group
       {
