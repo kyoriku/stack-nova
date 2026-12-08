@@ -1,13 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { useAuth } from '../../../context/AuthContext';
+import { draftKey, readDraft, saveDraft, clearDraft } from '../utils/draft';
 import MarkdownEditor from '../../../components/MarkdownEditor';
 import { TitleInput } from './TitleInput';
 import { FormActions } from './FormActions';
 import { CharacterCounter } from './CharacterCounter';
 
 export const NewPostForm = ({ onSubmit, isSubmitting, error, limits }) => {
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+  const { user } = useAuth();
+  const storageKey = draftKey(user?.id);
+  const [initialDraft] = useState(() => readDraft(storageKey));
+  const [title, setTitle] = useState(initialDraft?.title || '');
+  const [content, setContent] = useState(initialDraft?.content || '');
+  const [showRestored, setShowRestored] = useState(!!initialDraft);
+
+  // Autosave shortly after typing stops; skip while a submit is in flight
+  useEffect(() => {
+    if (isSubmitting) return;
+    const timer = setTimeout(() => saveDraft(storageKey, { title, content }), 400);
+    return () => clearTimeout(timer);
+  }, [title, content, storageKey, isSubmitting]);
+
+  const discardDraft = () => {
+    clearDraft(storageKey);
+    setTitle('');
+    setContent('');
+    setShowRestored(false);
+  };
 
   const MIN_CONTENT_CHARS = limits?.CONTENT_MIN || 5;
   const MAX_CONTENT_CHARS = limits?.CONTENT_MAX || 25000;
@@ -32,6 +52,35 @@ export const NewPostForm = ({ onSubmit, isSubmitting, error, limits }) => {
 
 
       <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+        {showRestored && (
+          <div
+            role="status"
+            className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm
+                     bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200
+                     border border-blue-200 dark:border-blue-800/50"
+          >
+            <span>Draft restored.</span>
+            <span className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={discardDraft}
+                className="font-semibold underline underline-offset-2 cursor-pointer
+                         hover:text-blue-950 dark:hover:text-white"
+              >
+                Discard draft
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowRestored(false)}
+                className="font-semibold cursor-pointer hover:text-blue-950 dark:hover:text-white"
+                aria-label="Dismiss draft notice"
+              >
+                ×
+              </button>
+            </span>
+          </div>
+        )}
+
         {error && (
           <div className="p-4 rounded-2xl
                         bg-gradient-to-br from-red-50 to-red-100/50

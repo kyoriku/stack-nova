@@ -5,6 +5,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { POST_LIMITS } from '../constants';
 import { validateCodeBlocks } from '../utils';
 import { apiFetch } from '../../../utils/apiFetch';
+import { draftKey, clearDraft } from '../utils/draft';
 
 export const useCreatePost = () => {
   const [error, setError] = useState('');
@@ -66,6 +67,8 @@ export const useCreatePost = () => {
       setError(err.message || 'Failed to create post. Please try again.');
     },
     onSuccess: async (newPost, variables, context) => {
+      clearDraft(draftKey(user?.id));
+
       queryClient.setQueryData(['posts'], (oldPosts) => {
         if (!Array.isArray(oldPosts)) return oldPosts;
         return oldPosts.map(post => post.id === context?.optimisticPost?.id ? newPost : post);
