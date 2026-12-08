@@ -13,7 +13,7 @@ export const SEO = ({
   const siteName = 'StackNova';
   const siteUrl = 'https://stacknova.ca';
   const defaultDescription = 'Share your technical insights and get answers from the developer community on StackNova';
-  const defaultImage = `${siteUrl}/screenshots/1-StackNova-Home.jpg`;
+  const defaultImage = `${siteUrl}/screenshots/og-home.jpg`;
   
   // Generate full values
   const fullTitle = title ? `${title} - ${siteName}` : siteName;
