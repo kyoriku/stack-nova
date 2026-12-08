@@ -138,7 +138,7 @@ export const UserComments = ({ comments, prefetchPost }) => {
 
             <div className="relative z-10">
               {expandedComments.has(comment.id) ? (
-                <div className="text-gray-900 dark:text-gray-100 mb-4 prose dark:prose-invert max-w-none">
+                <div className="text-gray-900 dark:text-gray-100 mb-4">
                   <MarkdownPreview content={comment.comment_text} showLineNumbers={false} />
                   <button
                     onClick={() => toggleComment(comment.id)}

@@ -16,7 +16,7 @@ export const CommentItem = ({ comment, currentUserId, onEdit, onDelete, isEditin
                   overflow-hidden">
 
       <div className="relative z-10">
-        <div className="text-gray-900 dark:text-gray-100 mb-4 prose dark:prose-invert max-w-none">
+        <div className="text-gray-900 dark:text-gray-100 mb-4">
           <MarkdownPreview content={comment.comment_text} showLineNumbers={false} />
         </div>
 
