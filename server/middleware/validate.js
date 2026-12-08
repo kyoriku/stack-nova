@@ -141,11 +141,11 @@ const validateMarkdownSyntax = (text) => {
 
 // Middleware to validate new post creation
 const validateNewPost = [
+  // Titles stay plain text: React escapes them on output, so HTML-escaping here showed entities like &amp; literally
   body('title')
     .trim()
     .notEmpty().withMessage('Title is required')
-    .isLength({ max: 100 }).withMessage('Title must be less than 100 characters')
-    .customSanitizer(sanitizeMarkdown),
+    .isLength({ max: 100 }).withMessage('Title must be less than 100 characters'),
 
   body('content')
     .custom(validateMarkdownLinks).withMessage('Invalid or dangerous links detected')
@@ -168,11 +168,11 @@ const validateNewPost = [
 
 // Middleware to validate post updates
 const validatePostUpdate = [
+  // Titles stay plain text: React escapes them on output, so HTML-escaping here showed entities like &amp; literally
   body('title')
     .trim()
     .notEmpty().withMessage('Title is required')
-    .isLength({ max: 100 }).withMessage('Title must be less than 100 characters')
-    .customSanitizer(sanitizeMarkdown),
+    .isLength({ max: 100 }).withMessage('Title must be less than 100 characters'),
 
   body('content')
     .custom(validateMarkdownLinks).withMessage('Invalid or dangerous links detected')

@@ -8,7 +8,7 @@ const generateSlug = (title) => {
     .trim()
     .replace(/[^\w\s-]/g, '')
     .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^-+|-+$/g, '') || 'post';
 };
 
 // Extract base slug and counter from a slug like "my-post-3"
