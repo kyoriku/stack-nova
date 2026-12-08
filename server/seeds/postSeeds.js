@@ -4,6 +4,7 @@ const { Post, User } = require('../models');
 const seedPosts = async (users) => {
   const postData = [{
     title: 'How to optimize large datasets with React Query and pagination?',
+    slug: 'how-to-optimize-large-datasets-with-react-query-and-pagination',
     content: `I'm building a dashboard that displays **thousands of records** from our MySQL database, and I'm running into performance issues.
 
 Currently using **TanStack Query v4** with pagination, but the UI freezes when users rapidly switch between pages.
@@ -30,6 +31,7 @@ Has anyone solved similar issues with large datasets? Would **virtualization** h
   },
   {
     title: 'What\'s the best approach for implementing rate limiting in Express.js APIs?',
+    slug: 'whats-the-best-approach-for-implementing-rate-limiting-in-express-js-apis',
     content: `Our **Express.js API** is getting hammered with requests, and I need to implement a solid rate limiting solution.
 
 ### Current Setup:
@@ -70,6 +72,7 @@ I'm curious:
   },
   {
     title: 'Setting up effective cross-browser testing with Playwright',
+    slug: 'setting-up-effective-cross-browser-testing-with-playwright',
     content: `I've been struggling with inconsistent UI behavior across different browsers and need a better testing solution.
 
 After trying both Cypress and Playwright, I settled on **Playwright** for automated cross-browser testing. Here's what made the difference for me:
@@ -131,6 +134,7 @@ Has anyone else made this transition? Any tips for structuring tests to maximize
   },
   {
     title: 'How do you handle complex CSS Grid layouts for different viewport sizes?',
+    slug: 'how-do-you-handle-complex-css-grid-layouts-for-different-viewport-sizes',
     content: `I'm struggling with a **responsive dashboard** that uses CSS Grid. It works well on desktop but falls apart on mobile and tablet views.
 
 My current approach:
@@ -173,6 +177,7 @@ Would love to see examples of how others handle complex responsive grids!`,
   },
   {
     title: 'What\'s your testing strategy for a full-stack MERN application?',
+    slug: 'whats-your-testing-strategy-for-a-full-stack-mern-application',
     content: `Our team is developing a new **MERN stack application** and we're debating the best testing approach.
 
 ### Current Tech Stack:
@@ -215,6 +220,7 @@ What's your testing pyramid look like for MERN applications? Any recommendations
   },
   {
     title: 'How to efficiently manage global state in a large React application?',
+    slug: 'how-to-efficiently-manage-global-state-in-a-large-react-application',
     content: `Our React application has grown significantly, and we're facing challenges with state management. Currently using a mix of **Context API** and **Redux**, but it's becoming unwieldy.
 
 ### Current Issues:
@@ -271,6 +277,7 @@ Should we break our app into more isolated components with their own state? Or i
   },
   {
     title: 'Best practices for implementing WebSockets in a MERN stack application?',
+    slug: 'best-practices-for-implementing-websockets-in-a-mern-stack-application',
     content: `I'm adding real-time features to our **MERN stack application** and need advice on WebSocket implementation.
 
 ### Requirements:
@@ -324,6 +331,7 @@ Any real-world experiences or gotchas to be aware of?`,
   },
   {
     title: 'Implementing secure SSO authentication for enterprise applications',
+    slug: 'implementing-secure-sso-authentication-for-enterprise-applications',
     content: `Our team is building an enterprise web application that requires secure Single Sign-On (SSO) authentication. We're struggling to choose between several options and implement it correctly.
 
 ### Requirements:
@@ -387,6 +395,7 @@ Also, how do you handle role mapping between the identity provider and your appl
   },
   {
     title: 'How to identify and fix performance bottlenecks in React?',
+    slug: 'how-to-identify-and-fix-performance-bottlenecks-in-react',
     content: `Our React application is experiencing **significant performance issues**, especially on pages with complex data visualization and forms.
 
 ### Current Symptoms:
@@ -434,6 +443,7 @@ Has anyone successfully solved similar performance issues? What was your approac
   },
   {
     title: 'Strategies for handling complex form validation in React',
+    slug: 'strategies-for-handling-complex-form-validation-in-react',
     content: `I'm working on an enterprise application with complex multi-step forms, and I'm looking for the best approach to handle validation, error reporting, and state management.
 
 Currently, we're using a combination of Formik, Yup, and custom validation, but it's becoming unwieldy as our forms grow more complex.
