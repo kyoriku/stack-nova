@@ -227,19 +227,24 @@ const PostDetails = () => {
               <LogIn className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
             <p className="text-gray-900 dark:text-gray-100">
-              You must be logged in to comment.{' '}
               <Link
                 to="/login"
                 state={{ from: location.pathname }}
-                className="font-semibold text-transparent bg-clip-text 
-                         bg-gradient-to-r from-blue-600 to-purple-600
-                         dark:from-blue-400 dark:to-purple-400
-                         hover:from-blue-700 hover:to-purple-700
-                         dark:hover:from-blue-300 dark:hover:to-purple-300
-                         transition-all duration-200"
+                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
+                            dark:hover:text-blue-500 transition-colors duration-100"
               >
-                Log in here.
+                Sign in
               </Link>
+                {' '}or{' '}
+              <Link
+                to="/signup"
+                state={{ from: location.pathname }}
+                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
+                            dark:hover:text-blue-500 transition-colors duration-100"
+              >
+                create an account 
+              </Link>
+                {' '}to leave a comment
             </p>
           </div>
         </div>

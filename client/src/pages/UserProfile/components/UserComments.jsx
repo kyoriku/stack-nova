@@ -143,10 +143,10 @@ export const UserComments = ({ comments, prefetchPost }) => {
                   <button
                     onClick={() => toggleComment(comment.id)}
                     className="text-sm px-3 py-1 rounded-lg
-                             text-blue-600 dark:text-blue-400 font-semibold
-                             hover:bg-blue-50 dark:hover:bg-blue-900/20
-                             cursor-pointer
-                             transition-all duration-200 mt-2"
+                             text-blue-600 dark:text-blue-400
+                             hover:bg-blue-50 hover:text-blue-700 
+                             dark:hover:bg-blue-900/20 dark:hover:text-blue-500
+                             cursor-pointer transition-all duration-100 mt-2"
                   >
                     Show less
                   </button>
@@ -158,10 +158,10 @@ export const UserComments = ({ comments, prefetchPost }) => {
                     <button
                       onClick={() => toggleComment(comment.id)}
                       className="text-sm px-3 py-1 rounded-lg
-                               text-blue-600 dark:text-blue-400 font-semibold
-                               hover:bg-blue-50 dark:hover:bg-blue-900/20
-                               cursor-pointer
-                               transition-all duration-200 mt-2"
+                               text-blue-600 dark:text-blue-400
+                               hover:bg-blue-50 hover:text-blue-700 
+                               dark:hover:bg-blue-900/20 dark:hover:text-blue-500
+                               cursor-pointer transition-all duration-100 mt-2"
                     >
                       Read more
                     </button>
@@ -173,12 +173,8 @@ export const UserComments = ({ comments, prefetchPost }) => {
                 <span>on</span>
                 <Link
                   to={`/post/${comment.post.slug}`}
-                  className="font-semibold text-transparent bg-clip-text 
-                           bg-gradient-to-r from-blue-600 to-purple-600
-                           dark:from-blue-400 dark:to-purple-400
-                           hover:from-blue-700 hover:to-purple-700
-                           dark:hover:from-blue-300 dark:hover:to-purple-300
-                           transition-all duration-200"
+                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
+                            dark:hover:text-blue-500 transition-colors duration-100"
                   onMouseEnter={() => prefetchPost(comment.post.slug)}
                   onFocus={() => prefetchPost(comment.post.slug)}
                 >

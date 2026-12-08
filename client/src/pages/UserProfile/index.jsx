@@ -76,7 +76,7 @@ const UserProfile = () => {
   return (
     <div className="max-w-4xl mx-auto pb-8">
       <SEO
-        title={`${user.username}'s Profile`}
+        title={user.username}
         description={metaDescription}
         canonicalPath={`/user/${user.username}`}
         type="profile"
@@ -85,11 +85,8 @@ const UserProfile = () => {
       />
 
       <header className="mb-8">
-        <h1 className="text-4xl font-black bg-gradient-to-r 
-                     from-gray-900 via-blue-800 to-purple-800 
-                     dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                     bg-clip-text text-transparent mb-1">
-          {user.username}'s Profile
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-1">
+          {user.username}
         </h1>
         <p className="text-gray-600 dark:text-gray-400">
           Member activity and contributions
