@@ -88,7 +88,7 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
   store: new RedisStore({ client: redisClient, prefix: 'rl:api:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many requests from this IP, please try again later.' });
+    res.status(429).json({ message: 'Too many requests from this IP, please try again later.', code: 'RATE_LIMIT_EXCEEDED' });
   }
 });
 
@@ -101,8 +101,22 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
   store: new RedisStore({ client: redisClient, prefix: 'rl:login:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many login attempts. Please try again later.' });
+    res.status(429).json({ message: 'Too many login attempts. Please try again later.', code: 'RATE_LIMIT_EXCEEDED' });
   }
+});
+
+const signupLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  keyGenerator: (req) => getClientIP(req),
+  skip: skipLocalhost,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new RedisStore({ client: redisClient, prefix: 'rl:signup:', sendCommand }),
+  handler: (req, res) => {
+    res.status(429).json({ message: 'Too many accounts created. Please try again later.', code: 'RATE_LIMIT_EXCEEDED' });
+  },
+  skipFailedRequests: true
 });
 
 const postLimiter = rateLimit({
@@ -114,7 +128,7 @@ const postLimiter = rateLimit({
   keyGenerator: (req) => req.session?.user_id ? `user:${req.session.user_id}` : `ip:${req.ip}`,
   store: new RedisStore({ client: redisClient, prefix: 'rl:post:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many posts created. Please try again in an hour.' });
+    res.status(429).json({ message: 'Too many posts created. Please try again in an hour.', code: 'RATE_LIMIT_EXCEEDED' });
   },
   skipFailedRequests: true
 });
@@ -128,7 +142,7 @@ const commentLimiter = rateLimit({
   keyGenerator: (req) => req.session?.user_id ? `user:${req.session.user_id}` : `ip:${req.ip}`,
   store: new RedisStore({ client: redisClient, prefix: 'rl:comment:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many comments created. Please try again in an hour.' });
+    res.status(429).json({ message: 'Too many comments created. Please try again in an hour.', code: 'RATE_LIMIT_EXCEEDED' });
   },
   skipFailedRequests: true
 });
@@ -142,7 +156,7 @@ const oauthLimiter = rateLimit({
   legacyHeaders: false,
   store: new RedisStore({ client: redisClient, prefix: 'rl:oauth:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many authentication attempts, please try again later.' });
+    res.status(429).json({ message: 'Too many authentication attempts, please try again later.', code: 'RATE_LIMIT_EXCEEDED' });
   }
 });
 
@@ -154,7 +168,7 @@ const readLimiter = rateLimit({
   legacyHeaders: false,
   store: new RedisStore({ client: redisClient, prefix: 'rl:read:', sendCommand }),
   handler: (req, res) => {
-    res.status(429).json({ error: 'Too many requests. Please slow down.' });
+    res.status(429).json({ message: 'Too many requests. Please slow down.', code: 'RATE_LIMIT_EXCEEDED' });
   },
   skip: (req) => req.method !== 'GET' || skipLocalhost(req)
 });
@@ -162,6 +176,7 @@ const readLimiter = rateLimit({
 module.exports = {
   apiLimiter: failOpen(apiLimiter),
   loginLimiter: failOpen(loginLimiter),
+  signupLimiter: failOpen(signupLimiter),
   postLimiter: failOpen(postLimiter),
   commentLimiter: failOpen(commentLimiter),
   oauthLimiter: failOpen(oauthLimiter),
