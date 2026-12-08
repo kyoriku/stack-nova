@@ -34,8 +34,15 @@ const generateExcerpt = (content, maxLength = 100) => {
   const lastPeriod = truncated.lastIndexOf('.');
   const lastSpace = truncated.lastIndexOf(' ');
 
-  const cutoff = lastPeriod > maxLength * 0.5 ? lastPeriod + 1 : lastSpace;
-  return cutoff > 0 ? truncated.slice(0, cutoff).trim() + '...' : truncated + '...';
+  // A cut at the end of a sentence reads as complete, so it gets no ellipsis
+  // (adding one gave "they are....")
+  if (lastPeriod > maxLength * 0.5) {
+    return truncated.slice(0, lastPeriod + 1).trim();
+  }
+
+  // Otherwise cut at the last word, dropping trailing punctuation before the ellipsis
+  const cut = lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated;
+  return cut.trim().replace(/[.,;:!?]+$/, '') + '...';
 };
 
 module.exports = { generateExcerpt };
