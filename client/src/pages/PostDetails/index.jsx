@@ -5,7 +5,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import NotFound from '../NotFound';
 import { usePost } from './hooks/usePost';
 import { useComments } from './hooks/useComments';
-import { DeleteModal } from './components/DeleteModal';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PostContent } from './components/PostContent';
 import { CommentForm } from './components/CommentForm';
 import { CommentsList } from './components/CommentsList';
@@ -186,11 +186,13 @@ const PostDetails = () => {
         jsonLd={generateJsonLd(post)}
       />
 
-      <DeleteModal
+      <ConfirmDialog
         isOpen={deleteModalOpen}
         onClose={() => setDeleteModalOpen(false)}
         onConfirm={() => deleteCommentMutation.mutate(commentToDelete?.id)}
-        isDeleting={deleteCommentMutation.isPending}
+        isPending={deleteCommentMutation.isPending}
+        title="Delete comment"
+        message="This comment will be removed. It can't be undone."
       />
 
       <PostContent post={post} />

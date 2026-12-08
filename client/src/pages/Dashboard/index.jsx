@@ -4,7 +4,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import { usePrefetchPost } from '../Posts/hooks/usePrefetchPost';
 import { useDashboardPosts } from './hooks/useDashboardPosts';
 import { useDeletePost } from './hooks/useDeletePost';
-import { DeleteModal } from './components/DeleteModal';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Header } from './components/Header';
 import { PostsList } from './components/PostsList';
 import { Pagination } from '../Posts/components/Pagination';
@@ -123,13 +123,13 @@ const Dashboard = () => {
       />
 
       <div className="max-w-4xl mx-auto pb-8" id="dashboard-content">
-        <DeleteModal
+        <ConfirmDialog
           isOpen={deleteModalOpen}
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleConfirmDelete}
-          isDeleting={deletePostMutation.isPending}
-          itemName={postToDelete?.title}
-          itemType="Post"
+          isPending={deletePostMutation.isPending}
+          title="Delete post"
+          message="This deletes the post and its comments. It can't be undone."
         />
 
         <Header />
