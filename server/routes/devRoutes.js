@@ -1,43 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { createClient } = require('redis');
-const { User, Post, Comment } = require('../models'); // <-- ADD THIS!
-
-// POST version (original)
-router.post('/unban-me', async (req, res) => {
-  const client = createClient({
-    url: process.env.REDIS_URL || 'redis://localhost:6379'
-  });
-  
-  try {
-    await client.connect();
-    await client.del(`badbot:${req.ip}`);
-    await client.del(`bot_attempts:${req.ip}`);
-    await client.del(`bot_subnet:${req.ip.split('.').slice(0, 3).join('.')}`);
-    await client.quit();
-    res.json({ message: 'You are unbanned!', ip: req.ip });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// GET version (easier to use in browser)
-router.get('/unban-me', async (req, res) => {
-  const client = createClient({
-    url: process.env.REDIS_URL || 'redis://localhost:6379'
-  });
-  
-  try {
-    await client.connect();
-    await client.del(`badbot:${req.ip}`);
-    await client.del(`bot_attempts:${req.ip}`);
-    await client.del(`bot_subnet:${req.ip.split('.').slice(0, 3).join('.')}`);
-    await client.quit();
-    res.json({ message: 'You are unbanned!', ip: req.ip });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+const { User, Post, Comment } = require('../models');
 
 // Optional: Cache status endpoint
 router.get('/cache-status', (req, res) => {

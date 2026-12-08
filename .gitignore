@@ -25,3 +25,10 @@ yarn-error.log*
 
 # Optional: database files
 *.sqlite
+
+# Misc
+docs/
+server/db-migration
+
+# Build output
+client/dist/

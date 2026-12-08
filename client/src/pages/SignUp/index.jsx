@@ -278,12 +278,8 @@ const Signup = () => {
               <Link
                 to="/login"
                 state={location.state}
-                className="font-semibold text-transparent bg-clip-text 
-                         bg-gradient-to-r from-blue-600 to-purple-600
-                         dark:from-blue-400 dark:to-purple-400
-                         hover:from-blue-700 hover:to-purple-700
-                         dark:hover:from-blue-300 dark:hover:to-purple-300
-                         transition-all duration-200"
+                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
+                            dark:hover:text-blue-500 transition-colors duration-100"
               >
                 Log in
               </Link>
