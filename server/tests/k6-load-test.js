@@ -20,7 +20,7 @@ const dbQueryTime = new Trend('database_query_time');
 //     { duration: '30s', target: 0 },   // Ramp down
 //   ],
 //   thresholds: {
-//     http_req_duration: ['p(95)<1500'],  // 95% under 1.5s (MySQL can be slow locally)
+//     http_req_duration: ['p(95)<1500'],  // 95% under 1.5s (the database can be slow locally)
 //     http_req_failed: ['rate<0.05'],     // Less than 5% errors
 //     login_success: ['rate>0.90'],       // 90%+ login success
 //     checks: ['rate>0.85'],              // 85%+ of all checks pass
@@ -193,7 +193,7 @@ export function setup() {
   console.log('1. Terminal running your server (Sequelize query logs)');
   console.log('2. Redis: redis-cli --stat');
   console.log('3. Redis cache: redis-cli monitor | grep "GET\\|SET"');
-  console.log('4. MySQL: Watch connection count and slow queries');
+  console.log('4. Postgres: Watch connection count and slow queries');
   console.log('5. System resources: htop or Activity Monitor\n');
 
   return { users: createdUsers };
@@ -492,6 +492,6 @@ export function teardown(data) {
   console.log('\nNext steps:');
   console.log('  1. Review Sequelize query logs for slow queries');
   console.log('  2. Check Redis stats for memory usage');
-  console.log('  3. Monitor MySQL connection pool');
+  console.log('  3. Monitor the Postgres connection pool');
   console.log('  4. If all looks good, increase load in options.stages');
 }
