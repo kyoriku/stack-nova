@@ -1,95 +1,58 @@
 import { Link } from 'react-router-dom';
-import { MessageSquare, User } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { ResponsiveDate } from '../../../components/ResponsiveDate';
 
 export const PostItem = ({ post, prefetchPost }) => {
   const commentCount = post.comments?.length || post.commentCount || 0;
+  const unanswered = commentCount === 0;
+  const countLabel = unanswered
+    ? 'No comments yet'
+    : `${commentCount} ${commentCount === 1 ? 'comment' : 'comments'}`;
 
   return (
-    <article className="group">
+    <article>
       <Link
         to={`/post/${post.slug}`}
         onMouseEnter={() => prefetchPost(post.slug)}
-        className="block"
         aria-labelledby={`post-title-${post.slug}`}
+        className="group flex items-start gap-6 px-4 py-4 sm:px-5 transition-colors
+                 hover:bg-gray-50 dark:hover:bg-gray-800/40"
       >
-        <div className="relative bg-gradient-to-br from-white to-gray-50/50 
-                      dark:from-gray-800 dark:to-gray-800/50
-                      rounded-2xl p-4 sm:p-6
-                      border border-gray-200/60 dark:border-gray-700/60
-                      hover:border-blue-300 dark:hover:border-blue-500/50
-                      transition-all duration-300 ease-out
-                      hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/20
-                      hover:-translate-y-1
-                      shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                      overflow-hidden
-                      before:absolute before:inset-0 before:rounded-2xl
-                      before:bg-gradient-to-br before:from-blue-500/0 before:to-purple-500/0
-                      hover:before:from-blue-500/5 hover:before:to-purple-500/5
-                      dark:hover:before:from-blue-500/10 dark:hover:before:to-purple-500/10
-                      before:transition-all before:duration-300">
+        <div className="min-w-0 flex-1">
+          <h2
+            id={`post-title-${post.slug}`}
+            className="font-semibold leading-snug text-gray-900 dark:text-gray-100
+                     group-hover:text-blue-600 dark:group-hover:text-blue-400"
+          >
+            {post.title}
+          </h2>
 
-          {/* Content wrapper */}
-          <div className="relative z-10">
-            <h2
-              id={`post-title-${post.slug}`}
-              className="text-xl font-bold text-gray-900 dark:text-white mb-2
-                       group-hover:text-transparent group-hover:bg-clip-text 
-                       group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600
-                       dark:group-hover:from-blue-400 dark:group-hover:to-purple-400
-                       transition-none
-                       leading-tight"
-            >
-              {post.title}
-            </h2>
+          <p className="mt-1 text-[15px] line-clamp-2 sm:line-clamp-1 text-gray-600 dark:text-gray-400">
+            {post.excerpt}
+          </p>
 
-            <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2 
-                        leading-relaxed">
-              {post.excerpt}
-            </p>
-
-            {/* Meta info with modern styling */}
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 
-                            px-2.5 py-1 rounded-full
-                            bg-gray-100 dark:bg-gray-700/50
-                            group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20
-                            transition-colors duration-300">
-                <User className="w-3 h-3 text-gray-500 dark:text-gray-400" />
-                <span className="font-semibold text-gray-700 dark:text-gray-200 text-sm">
-                  {post.user.username}
-                </span>
-              </div>
-
-              <ResponsiveDate 
-                date={post.createdAt}
-                className="text-gray-500 dark:text-gray-400 font-medium text-sm"
-              />
-
-              <div className="ml-auto flex items-center gap-1.5
-                            px-2.5 py-1 rounded-full
-                            bg-gradient-to-r from-blue-50 to-purple-50
-                            dark:from-blue-900/20 dark:to-purple-900/20
-                            border border-blue-100 dark:border-blue-800/30
-                            group-hover:from-blue-100 group-hover:to-purple-100
-                            dark:group-hover:from-blue-900/30 dark:group-hover:to-purple-900/30
-                            transition-all duration-300">
-                <MessageSquare className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                <span className="font-bold text-blue-700 dark:text-blue-300 text-sm">
-                  {commentCount}
-                </span>
-              </div>
-            </div>
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 meta">
+            <span className="font-medium text-gray-700 dark:text-gray-300">{post.user.username}</span>
+            <span aria-hidden="true">·</span>
+            <ResponsiveDate date={post.createdAt} />
+            <span aria-hidden="true" className="sm:hidden">·</span>
+            <span className={`sm:hidden inline-flex items-center gap-1 ${unanswered ? 'text-amber-700 dark:text-amber-400' : ''}`}>
+              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+              {countLabel}
+            </span>
           </div>
-
-          {/* Decorative corner accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 
-                        bg-gradient-to-br from-blue-500/5 to-purple-500/5
-                        dark:from-blue-500/10 dark:to-purple-500/10
-                        rounded-full blur-3xl
-                        group-hover:scale-150 transition-transform duration-500
-                        -z-0" />
         </div>
+
+        {/* Count column on wider screens; the meta line carries it on mobile. */}
+        <span
+          className={`hidden sm:inline-flex mt-0.5 min-w-[3rem] items-center justify-end gap-1.5 text-sm tabular-nums
+            ${unanswered ? 'text-amber-700 dark:text-amber-400' : 'text-gray-500 dark:text-gray-400'}`}
+          title={countLabel}
+        >
+          <MessageSquare className="w-4 h-4" aria-hidden="true" />
+          {commentCount}
+          <span className="sr-only">{commentCount === 1 ? ' comment' : ' comments'}</span>
+        </span>
       </Link>
     </article>
   );

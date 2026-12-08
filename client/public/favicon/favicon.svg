@@ -1,24 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-    <!-- Modern Gradient -->
-    <linearGradient id="modernGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
+  <!-- Background: the app's primary blue (Tailwind blue-600) -->
+  <rect width="256" height="256" rx="60" fill="#2563eb"/>
 
-  <!-- Background -->
-  <rect width="256" height="256" rx="60" fill="url(#modernGradient)"/>
-  
   <!-- Stylized "S" Stack -->
   <g fill="white">
     <!-- Top layer -->
-    <path d="M128 60 L188 90 L188 110 L128 80 Z" opacity="0.9"/>
+    <path d="M128 60 L188 90 L188 110 L128 80 Z" opacity="0.95"/>
     <!-- Middle layer -->
-    <path d="M68 110 L128 80 L128 130 L68 160 Z" opacity="0.7"/>
+    <path d="M68 110 L128 80 L128 130 L68 160 Z" opacity="0.75"/>
     <!-- Bottom layer -->
-    <path d="M128 130 L188 160 L188 180 L128 150 Z" opacity="0.5"/>
+    <path d="M128 130 L188 160 L188 180 L128 150 Z" opacity="0.55"/>
     <!-- Base -->
-    <path d="M68 160 L128 190 L128 210 L68 180 Z" opacity="0.3"/>
+    <path d="M68 160 L128 190 L128 210 L68 180 Z" opacity="0.38"/>
   </g>
 </svg>

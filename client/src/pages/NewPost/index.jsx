@@ -1,38 +1,35 @@
-import { NewPostForm } from './components/NewPostForm';
+import { PostForm } from '../../components/PostForm';
 import { useCreatePost } from './hooks/useCreatePost';
+import { useAuth } from '../../context/AuthContext';
+import { draftKey } from '../../utils/postDraft';
 import { SEO } from '../../components/SEO';
-import { POST_LIMITS } from './constants';
 
 const NewPost = () => {
   const { error, isCreating, createPost } = useCreatePost();
+  const { user } = useAuth();
 
   return (
     <>
       <SEO
-        title="Create New Post"
+        title="New post"
         description="Share your programming knowledge and questions with the StackNova community."
         canonicalPath="/new-post"
         noIndex={true}
       />
 
-      <section className="max-w-4xl mx-auto pb-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-black bg-gradient-to-r 
-                       from-gray-900 via-blue-800 to-purple-800 
-                       dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                       bg-clip-text text-transparent mb-1">
-            Create New Post
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Share your knowledge with the community
-          </p>
-        </div>
+      <section className="max-w-3xl mx-auto pb-12">
+        <header className="mb-6">
+          <h1 className="page-title">New post</h1>
+          <p className="page-subtitle">Ask a question or share something you learned.</p>
+        </header>
 
-        <NewPostForm
+        <PostForm
           onSubmit={createPost}
           isSubmitting={isCreating}
           error={error}
-          limits={POST_LIMITS}
+          submitText="Publish"
+          cancelTo="/dashboard"
+          draftKey={draftKey(user?.id)}
         />
       </section>
     </>

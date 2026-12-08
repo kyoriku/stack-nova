@@ -14,105 +14,54 @@ export const CommentForm = ({
   const isOverLimit = remaining < 0;
 
   return (
-    <div className="mb-8">
-      <h4
-        id="comment-form"
-        className="text-2xl font-black bg-gradient-to-r 
-                 from-gray-900 via-blue-800 to-purple-800 
-                 dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                 bg-clip-text text-transparent mb-4"
-      >
+    <section className="mt-10 scroll-mt-20" id="comment-form-section">
+      <h2 id="comment-form" className="section-title mb-3 scroll-mt-20">
         {isEditing ? 'Edit your comment' : 'Add a comment'}
-      </h4>
+      </h2>
 
       <form onSubmit={onSubmit}>
         <MarkdownEditor
+          ariaLabelledBy="comment-form"
           content={commentText}
           onChange={setCommentText}
           rows={6}
           preview={true}
           showLineNumbers={false}
-          placeholder="Type your comment here..."
+          placeholder="Write your comment. Markdown and code blocks work."
           disabled={isSubmitting}
           minHeight="170px"
-          previewClassName="p-6 mb-4.5 max-w-none 
-                   bg-gradient-to-br from-white to-gray-50/50 
-                   dark:from-gray-800 dark:to-gray-800/50
-                   rounded-xl
-                   border-2 border-gray-200 dark:border-gray-700
-                   overflow-auto 
-                   shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                   font-sans text-[16px] leading-6 text-gray-900 dark:text-gray-100"
         />
 
-        {/* Error message */}
-        {error && (
-          <div className="mt-3 p-4 rounded-2xl
-                        bg-gradient-to-br from-red-50 to-red-100/50
-                        dark:from-red-900/20 dark:to-red-900/10
-                        border-2 border-red-200 dark:border-red-800/50
-                        shadow-sm shadow-red-500/10 dark:shadow-black/20">
-            <p className="text-red-700 dark:text-red-300 text-sm font-medium">
-              {error}
-            </p>
-          </div>
-        )}
+        {error && <div role="alert" className="alert-error mt-3">{error}</div>}
 
-        {/* Character counter on left, buttons on right */}
-        <div className="mt-3 flex justify-between items-center">
-          {/* Character counter */}
-          <div
-            className={`text-sm font-semibold ${isOverLimit ? 'text-red-600 dark:text-red-400' :
-              remaining < 500 ? 'text-yellow-600 dark:text-yellow-400' :
-                'text-gray-500 dark:text-gray-400'
-              }`}
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <p
+            className={`text-sm ${isOverLimit ? 'text-red-600 dark:text-red-400' :
+              remaining < 500 ? 'text-amber-600 dark:text-amber-400' : 'meta'}`}
             aria-label="Character count"
           >
             {commentText.length} / {maxLength}
-            {isOverLimit && ' (exceeds limit)'}
-          </div>
+            {isOverLimit && ' (over limit)'}
+          </p>
 
-          {/* Buttons */}
           <div className="flex gap-2">
             {isEditing && (
-              <button
-                type="button"
-                onClick={onCancelEdit}
-                className="px-5 py-2.5 rounded-xl
-                         bg-white dark:bg-gray-800 
-                         text-gray-700 dark:text-gray-300
-                         border-2 border-gray-200 dark:border-gray-700
-                         hover:bg-gray-50 dark:hover:bg-gray-750
-                         hover:border-gray-300 dark:hover:border-gray-600
-                         font-semibold text-sm
-                         transition-all duration-200 cursor-pointer"
-              >
+              <button type="button" onClick={onCancelEdit} className="btn btn-secondary">
                 Cancel
               </button>
             )}
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl
-                       bg-gradient-to-r from-blue-500 to-purple-500
-                       dark:from-blue-600 dark:to-purple-600
-                       text-white font-semibold text-sm
-                       hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                       hover:scale-105
-                       transition-all duration-200 cursor-pointer 
-                       disabled:opacity-50 disabled:cursor-not-allowed 
-                       disabled:hover:scale-100 disabled:hover:shadow-none
-                       min-w-[140px]"
+              className="btn btn-primary min-w-[130px]"
               disabled={isSubmitting || isOverLimit}
             >
-              {isSubmitting ? (
-                <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-solid border-white border-r-transparent align-[-0.125em]" />
-              ) : (
-                isEditing ? 'Save Changes' : 'Post Comment'
-              )}
+              {isSubmitting
+                ? <span className="spinner" aria-label="Saving" />
+                : isEditing ? 'Save changes' : 'Post comment'}
             </button>
           </div>
         </div>
       </form>
-    </div>
+    </section>
   );
 };

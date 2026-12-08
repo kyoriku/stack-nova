@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import LoadingSpinner from '../../components/LoadingSpinner';
 import { usePrefetchPost } from '../Posts/hooks/usePrefetchPost';
 import { useDashboardPosts } from './hooks/useDashboardPosts';
 import { useDeletePost } from './hooks/useDeletePost';
-import { DeleteModal } from './components/DeleteModal';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Header } from './components/Header';
 import { PostsList } from './components/PostsList';
 import { Pagination } from '../Posts/components/Pagination';
@@ -84,31 +83,14 @@ const Dashboard = () => {
 
   if (error) {
     return (
-      <div className="max-w-4xl mx-auto">
-        <section
-          aria-label="Error message"
-          className="p-6 rounded-2xl 
-                   bg-gradient-to-br from-red-50 to-red-100/50
-                   dark:from-red-900/20 dark:to-red-900/10
-                   border-2 border-red-200 dark:border-red-800/50
-                   shadow-lg shadow-red-500/10 dark:shadow-black/20"
-        >
-          <div className="flex items-start gap-3">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full 
-                          bg-red-100 dark:bg-red-900/30
-                          flex items-center justify-center">
-              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
-            </div>
-            <div className="flex-1">
-              <h2 className="text-lg font-bold text-red-900 dark:text-red-200 mb-1">
-                Error loading dashboard
-              </h2>
-              <p className="text-sm text-red-700 dark:text-red-300 leading-relaxed">
-                {error.message}
-              </p>
-            </div>
+      <div className="max-w-3xl mx-auto">
+        <div role="alert" className="alert-error flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">Couldn&apos;t load your posts</p>
+            <p className="mt-0.5">{error.message}</p>
           </div>
-        </section>
+        </div>
       </div>
     );
   }
@@ -122,17 +104,17 @@ const Dashboard = () => {
         noIndex={true}
       />
 
-      <div className="max-w-4xl mx-auto pb-8" id="dashboard-content">
-        <DeleteModal
+      <div className="max-w-3xl mx-auto pb-12" id="dashboard-content">
+        <ConfirmDialog
           isOpen={deleteModalOpen}
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleConfirmDelete}
-          isDeleting={deletePostMutation.isPending}
-          itemName={postToDelete?.title}
-          itemType="Post"
+          isPending={deletePostMutation.isPending}
+          title="Delete post"
+          message="This deletes the post and its comments. It can't be undone."
         />
 
-        <Header username={user?.username} />
+        <Header />
 
         <PostsList
           posts={paginatedPosts}
@@ -141,7 +123,7 @@ const Dashboard = () => {
         />
 
         {posts && posts.length > ITEMS_PER_PAGE && (
-          <nav aria-label="Pagination" className="mt-8">
+          <nav aria-label="Pagination">
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}

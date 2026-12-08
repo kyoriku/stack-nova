@@ -66,7 +66,9 @@ export const useComments = (postSlug) => {
   const handleEditClick = (comment) => {
     setEditingCommentId(comment.id);
     setTimeout(() => {
-      document.getElementById('comment-form')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('comment-form')?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
     }, 100);
   };
 

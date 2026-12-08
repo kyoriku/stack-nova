@@ -11,8 +11,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 800, // Increase from default 500kb
   },
   server: {
-    port: 3000,
-    open: true,
+    port: 5173,
     proxy: {
       '/api': {
         target: 'http://localhost:3001',

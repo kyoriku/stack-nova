@@ -1,88 +1,64 @@
 import { useState } from 'react';
-import { MessageSquare } from 'lucide-react';
 import { CommentItem } from './CommentItem';
 
 export const CommentsList = ({
-  comments,
+  comments = [],
   currentUserId,
   onEditComment,
   onDeleteComment,
-  isEditingComment
+  isEditingComment,
+  highlightedId = null
 }) => {
-  const [sortBy, setSortBy] = useState('newest');
+  const [sortBy, setSortBy] = useState('oldest');
+  const count = comments.length;
 
-  if (!comments?.length) return null;
-
-  const sortedComments = [...comments].sort((a, b) => {
-    if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
-    if (sortBy === 'oldest') return new Date(a.createdAt) - new Date(b.createdAt);
-    return 0;
-  });
+  const sortedComments = [...comments].sort((a, b) =>
+    sortBy === 'newest'
+      ? new Date(b.createdAt) - new Date(a.createdAt)
+      : new Date(a.createdAt) - new Date(b.createdAt)
+  );
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-black bg-gradient-to-r 
-                     from-gray-900 via-blue-800 to-purple-800 
-                     dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                     bg-clip-text text-transparent
-                     flex items-center gap-2">
-          <MessageSquare size={24} className="text-gray-900 dark:text-gray-100" />
-          Comments
+    <section id="comments" aria-labelledby="comments-heading" className="mt-10 scroll-mt-20">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id="comments-heading" className="section-title">
+          {count} {count === 1 ? 'comment' : 'comments'}
         </h2>
 
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value)}
-          className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm
-                   border-2 border-gray-200 dark:border-gray-700 
-                   rounded-xl px-4 py-2 text-sm 
-                   text-gray-900 dark:text-gray-100 
-                   font-medium
-                   focus:outline-none focus:border-blue-500 dark:focus:border-blue-400
-                   focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
-                   shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                   transition-all duration-200 cursor-pointer"
-          aria-label="Sort comments"
-        >
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
-        </select>
+        {count > 1 && (
+          <label className="flex items-center gap-2 meta">
+            <span className="sr-only sm:not-sr-only">Sort by</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="input w-auto py-1.5 text-sm cursor-pointer"
+            >
+              <option value="oldest">Oldest</option>
+              <option value="newest">Newest</option>
+            </select>
+          </label>
+        )}
       </div>
 
-      <div className="space-y-4">
-        {sortedComments.map((comment, index) => (
-          <div
-            key={comment.id}
-            // style={{
-            //   animation: 'fadeInUp 0.25s ease-out forwards',
-            //   animationDelay: `${index * 0.05}s`,
-            //   opacity: 0
-            // }}
-          >
+      {count === 0 ? (
+        <p className="card px-5 py-8 text-center meta">
+          No comments yet. If you know the answer, share it below.
+        </p>
+      ) : (
+        <div className="card divide-y divide-gray-200 dark:divide-gray-800">
+          {sortedComments.map((comment) => (
             <CommentItem
+              key={comment.id}
               comment={comment}
               currentUserId={currentUserId}
               onEdit={onEditComment}
               onDelete={onDeleteComment}
               isEditingAny={isEditingComment !== null}
+              highlighted={String(comment.id) === highlightedId}
             />
-          </div>
-        ))}
-      </div>
-
-      {/* <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style> */}
-    </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 };

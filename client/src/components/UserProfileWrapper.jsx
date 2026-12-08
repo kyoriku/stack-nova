@@ -1,5 +1,7 @@
 import { ErrorBoundary } from './ErrorBoundary';
-import UserProfile from '../pages/UserProfile';
+import { lazy } from 'react';
+
+const UserProfile = lazy(() => import('../pages/UserProfile'));
 
 const UserProfileWrapper = () => {
   // We're handling all loading and error states in the UserProfile component

@@ -1,17 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import NotFound from '../NotFound';
 import { usePost } from './hooks/usePost';
 import { useComments } from './hooks/useComments';
-import { DeleteModal } from './components/DeleteModal';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PostContent } from './components/PostContent';
 import { CommentForm } from './components/CommentForm';
 import { CommentsList } from './components/CommentsList';
 import { SEO } from '../../components/SEO';
 import { useQueryClient } from '@tanstack/react-query';
-import { LogIn } from 'lucide-react';
 
 const PostDetails = () => {
   const { slug } = useParams();
@@ -57,6 +56,41 @@ const PostDetails = () => {
       queryClient.invalidateQueries({ queryKey: ['post', slug] });
     }
   }, [slug, location.state, queryClient]);
+
+  // Deep links like /post/slug#comment-<id> (from profile pages). Comments
+  // arrive with the post, after the browser's own hash scroll would have run,
+  // so scroll once the post is loaded. Handled once per navigation so
+  // refetches after commenting don't jump the page again.
+  const [highlightedCommentId, setHighlightedCommentId] = useState(null);
+  const handledHashRef = useRef(null);
+
+  useEffect(() => {
+    const match = /^#comment-([\w-]+)$/.exec(location.hash);
+    if (!post || !match) return;
+
+    const navKey = `${location.key}${location.hash}`;
+    if (handledHashRef.current === navKey) return;
+
+    const commentId = match[1];
+    if (!post.comments?.some((c) => String(c.id) === commentId)) {
+      // Comment was deleted: land at the top of the post.
+      handledHashRef.current = navKey;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const el = document.getElementById(`comment-${commentId}`);
+    if (!el) return;
+    handledHashRef.current = navKey;
+    el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    setHighlightedCommentId(commentId);
+  }, [post, location.hash, location.key]);
+
+  useEffect(() => {
+    if (highlightedCommentId === null) return;
+    const timer = setTimeout(() => setHighlightedCommentId(null), 2500);
+    return () => clearTimeout(timer);
+  }, [highlightedCommentId]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -176,7 +210,7 @@ const PostDetails = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-8">
+    <div className="max-w-3xl mx-auto pb-12">
       <SEO
         title={post.title}
         description={post.excerpt || `A question by ${post.user.username} on StackNova`}
@@ -186,14 +220,25 @@ const PostDetails = () => {
         jsonLd={generateJsonLd(post)}
       />
 
-      <DeleteModal
+      <ConfirmDialog
         isOpen={deleteModalOpen}
         onClose={() => setDeleteModalOpen(false)}
         onConfirm={() => deleteCommentMutation.mutate(commentToDelete?.id)}
-        isDeleting={deleteCommentMutation.isPending}
+        isPending={deleteCommentMutation.isPending}
+        title="Delete comment"
+        message="This comment will be removed. It can't be undone."
       />
 
-      <PostContent post={post} />
+      <PostContent post={post} isOwner={!!user && post.user_id === user.id} />
+
+      <CommentsList
+        comments={post.comments}
+        currentUserId={user?.id}
+        onEditComment={handleCommentEdit}
+        onDeleteComment={handleDeleteClick}
+        isEditingComment={editingCommentId}
+        highlightedId={highlightedCommentId}
+      />
 
       {isAuthenticated ? (
         <CommentForm
@@ -206,57 +251,18 @@ const PostDetails = () => {
           error={commentError}
         />
       ) : (
-        <div className="mb-8 relative bg-gradient-to-br from-white to-blue-50/50 
-                      dark:from-gray-800 dark:to-gray-800/50
-                      rounded-2xl p-4 sm:p-6 text-center 
-                      border border-gray-200/60 dark:border-gray-700/60
-                      shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                      overflow-hidden">
-
-          {/* Background gradient accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 
-                        bg-gradient-to-br from-blue-500/10 to-purple-500/10
-                        dark:from-blue-500/20 dark:to-purple-500/20
-                        rounded-full blur-3xl -z-0" />
-
-          <div className="relative z-10 flex flex-col items-center gap-3">
-            <div className="w-12 h-12 rounded-full 
-                          bg-gradient-to-br from-blue-100 to-purple-100
-                          dark:from-blue-900/30 dark:to-purple-900/30
-                          flex items-center justify-center">
-              <LogIn className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </div>
-            <p className="text-gray-900 dark:text-gray-100">
-              <Link
-                to="/login"
-                state={{ from: location.pathname }}
-                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
-                            dark:hover:text-blue-500 transition-colors duration-100"
-              >
-                Sign in
-              </Link>
-                {' '}or{' '}
-              <Link
-                to="/signup"
-                state={{ from: location.pathname }}
-                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
-                            dark:hover:text-blue-500 transition-colors duration-100"
-              >
-                create an account 
-              </Link>
-                {' '}to leave a comment
-            </p>
+        <div className="card mt-10 px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-700 dark:text-gray-300">Log in to join the discussion.</p>
+          <div className="flex gap-2">
+            <Link to="/login" state={{ from: location.pathname }} className="btn btn-secondary">
+              Log in
+            </Link>
+            <Link to="/signup" state={{ from: location.pathname }} className="btn btn-primary">
+              Sign up
+            </Link>
           </div>
         </div>
       )}
-
-      <CommentsList
-        comments={post.comments}
-        currentUserId={user?.id}
-        onEditComment={handleCommentEdit}
-        onDeleteComment={handleDeleteClick}
-        isEditingComment={editingCommentId}
-      />
     </div>
   );
 };

@@ -1,58 +1,55 @@
 import { useParams } from 'react-router-dom';
 import { usePostData } from './hooks/usePostData';
 import { useUpdatePost } from './hooks/useUpdatePost';
-import { EditPostForm } from './components/EditPostForm';
+import { PostForm } from '../../components/PostForm';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import NotFound from '../NotFound';
 import { SEO } from '../../components/SEO';
 
 const EditPost = () => {
   const { slug } = useParams();
-  const { post, isLoading, error: fetchError } = usePostData(slug);
-  const { error: updateError, isUpdating, updatePost } = useUpdatePost(slug);
+  const { post, isLoading } = usePostData(slug);
+  const { error, isUpdating, updatePost } = useUpdatePost(slug);
 
-  const error = fetchError || updateError;
+  const seo = (
+    <SEO
+      title={post ? `Edit: ${post.title}` : "Edit post"}
+      description="Update your content on StackNova."
+      canonicalPath={`/edit-post/${slug}`}
+      noIndex={true}
+    />
+  );
 
   if (isLoading) {
     return (
       <>
-        <SEO
-          title="Edit Post"
-          description="Update your content on StackNova."
-          canonicalPath={`/edit-post/${slug}`}
-          noIndex={true}
-        />
+        {seo}
         <LoadingSpinner text="Loading post..." />
       </>
     );
   }
 
+  if (!post) {
+    return <NotFound title="Post not found" message="This post doesn't exist or was deleted." />;
+  }
+
   return (
     <>
-      <SEO
-        title={post ? `Edit: ${post.title}` : "Edit Post"}
-        description="Update your content on StackNova."
-        canonicalPath={`/edit-post/${slug}`}
-        noIndex={true}
-      />
+      {seo}
+      <section className="max-w-3xl mx-auto pb-12">
+        <header className="mb-6">
+          <h1 className="page-title">Edit post</h1>
+        </header>
 
-      <section className="max-w-4xl mx-auto pb-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-black bg-gradient-to-r 
-                       from-gray-900 via-blue-800 to-purple-800 
-                       dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                       bg-clip-text text-transparent mb-1">
-            Edit Post
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Update your content
-          </p>
-        </div>
-
-        <EditPostForm
-          post={post}
+        <PostForm
+          key={post.id}
+          initialTitle={post.title}
+          initialContent={post.content}
           onSubmit={updatePost}
           isSubmitting={isUpdating}
           error={error}
+          submitText="Save changes"
+          cancelTo={`/post/${slug}`}
         />
       </section>
     </>

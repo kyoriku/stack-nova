@@ -6,6 +6,7 @@
     "start": "NODE_ENV=production node server.js",
     "watch": "NODE_ENV=development nodemon server.js",
     "seed": "node seeds/seed.js",
+    "backfill:excerpts": "node scripts/backfill-excerpts.js",
     "test:rate-limit": "node tests/rate-limit.js",
     "test:benchmark": "node tests/benchmark.js",
     "test:load": "k6 run tests/k6-load-test.js",

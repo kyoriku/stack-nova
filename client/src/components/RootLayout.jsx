@@ -1,4 +1,4 @@
-import { useMemo, useRef, useEffect } from 'react';
+import { useMemo, useRef, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@ta
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from './ScrollToTop';
+import LoadingSpinner from './LoadingSpinner';
 
 // QueryClient with auth integration
 const QueryClientWithAuth = ({ children }) => {
@@ -62,14 +63,12 @@ export const RootLayout = () => {
       <ThemeProvider>
         <QueryClientWithAuth>
           <ScrollToTop />
-          <div className="min-h-screen bg-gray-100
-                        bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20
-                        dark:from-gray-900 dark:via-gray-900 dark:to-gray-800
-                        transition-colors duration-200 
-                        flex flex-col">
+          <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-grow container mx-auto px-4 py-8">
-              <Outlet />
+            <main className="flex-grow w-full mx-auto max-w-[50rem] px-4 py-8">
+              <Suspense fallback={<LoadingSpinner />}>
+                <Outlet />
+              </Suspense>
             </main>
             <Footer />
           </div>
