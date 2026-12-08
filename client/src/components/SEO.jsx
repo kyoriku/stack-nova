@@ -16,7 +16,7 @@ export const SEO = ({
   const defaultImage = `${siteUrl}/screenshots/og-home.jpg`;
   
   // Generate full values
-  const fullTitle = title ? `${title} - ${siteName}` : siteName;
+  const fullTitle = title ? `${title} | ${siteName}` : siteName;
   const metaDescription = description || defaultDescription;
   const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : siteUrl;
   const ogImage = image || defaultImage;
