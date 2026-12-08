@@ -65,7 +65,7 @@ export const RootLayout = () => {
           <ScrollToTop />
           <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-grow container mx-auto px-4 py-8">
+            <main className="flex-grow w-full mx-auto max-w-[50rem] px-4 py-8">
               <Suspense fallback={<LoadingSpinner />}>
                 <Outlet />
               </Suspense>

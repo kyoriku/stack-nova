@@ -210,7 +210,7 @@ const PostDetails = () => {
   }
 
   return (
-    <div className="max-w-[44rem] mx-auto pb-12">
+    <div className="max-w-3xl mx-auto pb-12">
       <SEO
         title={post.title}
         description={post.excerpt || `A question by ${post.user.username} on StackNova`}
