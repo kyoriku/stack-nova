@@ -13,7 +13,7 @@ export const ResponsiveDate = ({ date, className = "" }) => {
       {/* Full date - desktop only */}
       <time
         dateTime={date}
-        className={`hidden sm:block ${className}`}
+        className={`hidden sm:inline ${className}`}
       >
         {format(new Date(date), 'MMMM d, yyyy')}
       </time>

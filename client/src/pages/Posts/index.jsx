@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { SearchBar } from './components/SearchBar';
 import { Pagination } from './components/Pagination';
 import { PostsContainer } from './components/PostsContainer';
@@ -177,11 +178,11 @@ const Posts = () => {
         jsonLd={jsonLd}
       />
 
-      <section className="max-w-4xl mx-auto pb-8">
-        <header className="mb-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+      <section className="max-w-3xl mx-auto pb-8">
+        <header className="mb-6 space-y-4">
+          <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1">
+              <h1 className="page-title">
                 {localSearchTerm
                   ? "Search results"
                   : filter === 'unanswered'
@@ -189,32 +190,34 @@ const Posts = () => {
                     : sort === 'discussed' ? "Most discussed posts" : "Latest posts"}
               </h1>
               {localSearchTerm && (
-                <p className="text-gray-600 dark:text-gray-400">
-                  {`Searching for "${localSearchTerm}"`}
+                <p className="page-subtitle">
+                  {`Results for "${localSearchTerm}"`}
                 </p>
               )}
             </div>
+            <Link to="/new-post" className="btn btn-primary flex-shrink-0">
+              <Plus size={16} aria-hidden="true" />
+              New post
+            </Link>
           </div>
 
-          <div className="w-full">
-            <SearchBar
-              searchTerm={localSearchTerm}
-              setSearchTerm={handleSearchChange}
-              onClear={handleClearSearch}
-              lastBrowsePage={localSearchTerm ? lastBrowsePage : null}
-            />
-          </div>
-        </header>
-
-        {!isLoading && !error && (
-          <FeedControls
-            filter={filter}
-            sort={sort}
-            onFilterChange={handleFilterChange}
-            onSortChange={handleSortChange}
-            count={filteredPosts.length}
+          <SearchBar
+            searchTerm={localSearchTerm}
+            setSearchTerm={handleSearchChange}
+            onClear={handleClearSearch}
+            lastBrowsePage={localSearchTerm ? lastBrowsePage : null}
           />
-        )}
+
+          {!isLoading && !error && (
+            <FeedControls
+              filter={filter}
+              sort={sort}
+              onFilterChange={handleFilterChange}
+              onSortChange={handleSortChange}
+              count={filteredPosts.length}
+            />
+          )}
+        </header>
 
         <PostsContainer
           isLoading={isLoading}
