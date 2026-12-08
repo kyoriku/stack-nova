@@ -33,7 +33,7 @@ export const DeleteModal = ({
                 <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                Delete Comment
+                Delete Post
               </h3>
             </div>
             <button
@@ -50,7 +50,7 @@ export const DeleteModal = ({
           </div>
 
           <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-            Are you sure you want to delete this comment? This action cannot be undone.
+            Are you sure you want to delete this post? Its comments will be deleted too. This action cannot be undone.
           </p>
 
           <div className="flex justify-end gap-2">
