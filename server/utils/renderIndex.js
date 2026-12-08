@@ -12,6 +12,18 @@ const DEFAULT_DESCRIPTION = 'Share your technical insights and get answers from 
 const DEFAULT_IMAGE = `${SITE_URL}/screenshots/og-home.jpg`;
 const POST_IMAGE = `${SITE_URL}/screenshots/og-post.jpg`;
 
+// Static pages with their own titles
+const PAGE_META = {
+  '/privacy': {
+    title: 'Privacy Policy',
+    description: 'What data StackNova collects, how it is used, and how to have it deleted.',
+  },
+  '/terms': {
+    title: 'Terms of Use',
+    description: 'The rules for using StackNova, what you agree to when you post, and the limits of the service.',
+  },
+};
+
 const INDEX_PATH = path.join(__dirname, '../../client/dist/index.html');
 let indexHtml = null;
 
@@ -67,6 +79,11 @@ async function renderIndex(reqPath) {
     type: 'website',
     image: DEFAULT_IMAGE,
   };
+
+  const pageMeta = PAGE_META[reqPath.replace(/\/$/, '')];
+  if (pageMeta) {
+    meta = { ...meta, ...pageMeta, canonicalPath: reqPath.replace(/\/$/, '') };
+  }
 
   const postMatch = reqPath.match(/^\/post\/([a-z0-9-]+)\/?$/);
   if (postMatch) {

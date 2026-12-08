@@ -15,6 +15,8 @@ import UserProfileWrapper from "./components/UserProfileWrapper";
 const PostDetails = lazy(() => import("./pages/PostDetails"));
 const NewPost = lazy(() => import("./pages/NewPost"));
 const EditPost = lazy(() => import("./pages/EditPost"));
+const Privacy = lazy(() => import("./pages/Legal/Privacy"));
+const Terms = lazy(() => import("./pages/Legal/Terms"));
 
 const router = createBrowserRouter([
   {
@@ -28,6 +30,8 @@ const router = createBrowserRouter([
         path: "user/:username",
         element: <UserProfileWrapper />
       },
+      { path: "privacy", element: <Privacy /> },
+      { path: "terms", element: <Terms /> },
       {
         element: <GuestRoute />,
         children: [
