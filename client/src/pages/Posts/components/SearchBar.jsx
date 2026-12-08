@@ -3,7 +3,6 @@ import { Search, X } from 'lucide-react';
 export const SearchBar = ({
   searchTerm,
   setSearchTerm,
-  resultsCount,
   onClear,
   lastBrowsePage
 }) => {
@@ -64,15 +63,6 @@ export const SearchBar = ({
           >
             <X className="h-5 w-5" />
           </button>
-        )}
-      </div>
-
-      <div className="absolute top-full mt-1.5 right-0 w-full h-6">
-        {searchTerm && (
-          <p role="status" aria-live="polite"
-            className="text-sm text-right text-gray-600 dark:text-gray-400 font-semibold">
-            {resultsCount} {resultsCount === 1 ? 'result' : 'results'}
-          </p>
         )}
       </div>
     </div>
