@@ -118,7 +118,7 @@ const CodeBlock = ({ children, className, showLineNumbers = false }) => {
   };
 
   return (
-    <div className="relative rounded-md overflow-hidden my-4 border border-gray-200 dark:border-gray-700/60">
+    <div className="relative rounded-lg overflow-hidden my-4 border border-gray-200 dark:border-gray-800">
       <button
         type="button"
         onClick={copyToClipboard}
@@ -352,12 +352,12 @@ export const MarkdownPreview = ({ content, showLineNumbers = false }) => {
           <p className="mb-4 text-[16px]">{children}</p>
         ),
         h1: ({ children }) => (
-          <h1 className="text-[2em] font-semibold pb-2 mb-4 mt-6 first:mt-0 border-b border-gray-300 dark:border-gray-700">
+          <h1 className="text-[2em] font-semibold pb-2 mb-4 mt-6 first:mt-0 border-b border-gray-200 dark:border-gray-800">
             {children}
           </h1>
         ),
         h2: ({ children }) => (
-          <h2 className="text-[1.5em] font-semibold pb-2 mb-4 mt-6 first:mt-0 border-b border-gray-300 dark:border-gray-700">
+          <h2 className="text-[1.5em] font-semibold pb-2 mb-4 mt-6 first:mt-0 border-b border-gray-200 dark:border-gray-800">
             {children}
           </h2>
         ),
@@ -404,7 +404,7 @@ export const MarkdownPreview = ({ content, showLineNumbers = false }) => {
         a: ({ children, href }) => (
           <a
             href={href}
-            className="text-[#0969da] hover:underline dark:text-[#2f81f7]"
+            className="link"
             target="_blank"
             rel="noopener noreferrer"
           >

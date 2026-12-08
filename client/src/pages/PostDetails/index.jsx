@@ -11,7 +11,6 @@ import { CommentForm } from './components/CommentForm';
 import { CommentsList } from './components/CommentsList';
 import { SEO } from '../../components/SEO';
 import { useQueryClient } from '@tanstack/react-query';
-import { LogIn } from 'lucide-react';
 
 const PostDetails = () => {
   const { slug } = useParams();
@@ -176,7 +175,7 @@ const PostDetails = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-8">
+    <div className="max-w-[44rem] mx-auto pb-12">
       <SEO
         title={post.title}
         description={post.excerpt || `A question by ${post.user.username} on StackNova`}
@@ -195,7 +194,15 @@ const PostDetails = () => {
         message="This comment will be removed. It can't be undone."
       />
 
-      <PostContent post={post} />
+      <PostContent post={post} isOwner={!!user && post.user_id === user.id} />
+
+      <CommentsList
+        comments={post.comments}
+        currentUserId={user?.id}
+        onEditComment={handleCommentEdit}
+        onDeleteComment={handleDeleteClick}
+        isEditingComment={editingCommentId}
+      />
 
       {isAuthenticated ? (
         <CommentForm
@@ -208,52 +215,18 @@ const PostDetails = () => {
           error={commentError}
         />
       ) : (
-        <div className="mb-8 relative bg-gradient-to-br from-white to-blue-50/50 
-                      dark:from-gray-800 dark:to-gray-800/50
-                      rounded-2xl p-4 sm:p-6 text-center 
-                      border border-gray-200/60 dark:border-gray-700/60
-                      shadow-sm shadow-gray-900/5 dark:shadow-black/20
-                      overflow-hidden">
-
-
-          <div className="relative z-10 flex flex-col items-center gap-3">
-            <div className="w-12 h-12 rounded-full 
-                          bg-gradient-to-br from-blue-100 to-purple-100
-                          dark:from-blue-900/30 dark:to-purple-900/30
-                          flex items-center justify-center">
-              <LogIn className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </div>
-            <p className="text-gray-900 dark:text-gray-100">
-              <Link
-                to="/login"
-                state={{ from: location.pathname }}
-                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
-                            dark:hover:text-blue-500 transition-colors duration-100"
-              >
-                Log in
-              </Link>
-                {' '}or{' '}
-              <Link
-                to="/signup"
-                state={{ from: location.pathname }}
-                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 
-                            dark:hover:text-blue-500 transition-colors duration-100"
-              >
-                create an account 
-              </Link>
-                {' '}to leave a comment
-            </p>
+        <div className="card mt-10 px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-700 dark:text-gray-300">Log in to join the discussion.</p>
+          <div className="flex gap-2">
+            <Link to="/login" state={{ from: location.pathname }} className="btn btn-secondary">
+              Log in
+            </Link>
+            <Link to="/signup" state={{ from: location.pathname }} className="btn btn-primary">
+              Sign up
+            </Link>
           </div>
         </div>
       )}
-
-      <CommentsList
-        comments={post.comments}
-        currentUserId={user?.id}
-        onEditComment={handleCommentEdit}
-        onDeleteComment={handleDeleteClick}
-        isEditingComment={editingCommentId}
-      />
     </div>
   );
 };
