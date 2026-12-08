@@ -173,7 +173,8 @@ const Header = () => {
           <Link
             to="/"
             className="flex items-center gap-2.5 text-lg font-semibold tracking-tight
-                     text-gray-900 dark:text-white"
+                     text-gray-900 dark:text-white transition-colors
+                     hover:text-blue-600 dark:hover:text-blue-400"
             onMouseEnter={() => prefetchPosts()}
           >
             <img src="/favicon/favicon.svg" alt="" className="w-7 h-7" />

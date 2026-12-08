@@ -25,7 +25,7 @@ export const SEOMetaTags = ({
   const fullUrl = path ? `${baseUrl}${path}` : baseUrl;
   
   // Default images based on page type
-  const defaultImage = '/screenshots/1-StackNova-Home.jpg'; 
+  const defaultImage = '/screenshots/og-home.jpg'; 
   const fullImageUrl = image 
     ? (image.startsWith('http') ? image : `${baseUrl}${image}`)
     : `${baseUrl}${defaultImage}`;

@@ -9,8 +9,8 @@ const { Post, User } = require('../models');
 const SITE_URL = 'https://stacknova.ca';
 const SITE_NAME = 'StackNova';
 const DEFAULT_DESCRIPTION = 'Share your technical insights and get answers from the developer community on StackNova';
-const DEFAULT_IMAGE = `${SITE_URL}/screenshots/1-StackNova-Home.jpg`;
-const POST_IMAGE = `${SITE_URL}/screenshots/2-StackNova-Question.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/screenshots/og-home.jpg`;
+const POST_IMAGE = `${SITE_URL}/screenshots/og-post.jpg`;
 
 const INDEX_PATH = path.join(__dirname, '../../client/dist/index.html');
 let indexHtml = null;

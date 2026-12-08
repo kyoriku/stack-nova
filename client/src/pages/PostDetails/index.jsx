@@ -161,7 +161,7 @@ const PostDetails = () => {
       "@type": "BlogPosting",
       "headline": post.title,
       "description": post.excerpt,
-      "image": "https://stacknova.ca/screenshots/2-StackNova-Question.jpg",
+      "image": "https://stacknova.ca/screenshots/og-post.jpg",
       "datePublished": post.createdAt,
       "dateModified": post.updatedAt || post.createdAt,
       "author": {
@@ -216,7 +216,7 @@ const PostDetails = () => {
         description={post.excerpt || `A question by ${post.user.username} on StackNova`}
         canonicalPath={`/post/${post.slug}`}
         type="article"
-        image="https://stacknova.ca/screenshots/2-StackNova-Question.jpg"
+        image="https://stacknova.ca/screenshots/og-post.jpg"
         jsonLd={generateJsonLd(post)}
       />
 
