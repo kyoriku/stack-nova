@@ -27,15 +27,17 @@ Rules: work on `update/postgres-migration`, don't push or merge until cutover, d
 - [x] Copy script `--check` passes against the prod copy: 14 users / 51 posts / 50 comments, no case collisions, no orphans, no stray columns, no emails with uppercase
 - [x] Copy script ran into local Postgres `stacknova_db` and verification passed
 - [ ] Browser checks against Postgres:
-  - [ ] Email/password login, including a mixed-case email
-  - [ ] Google OAuth (owner signs in; set `CLIENT_URL=http://localhost:5173` first)
-  - [ ] Post create, edit, delete, including slug collisions
-  - [ ] Comment create, edit, delete
-  - [ ] Profile pages, including a different-case username URL
-  - [ ] Legacy UUID post URL returns a clean 404 (redirect was removed in `a5bcb59`)
-  - [ ] `/sitemap.xml`
-  - [ ] `/health`
+  - [x] Email/password login, including a mixed-case email (test account `MigrationTester`, credentials in `server/.env.development` comments)
+  - [ ] Google OAuth (owner signs in; `CLIENT_URL=http://localhost:5173` is set in `server/.env.development`)
+  - [x] Post create, edit, delete, including slug collisions on create and on edit (edit retry left a stale excerpt: fixed in `78b6b18`, an existing bug, not caused by the migration)
+  - [x] Comment create, edit, delete
+  - [x] Profile pages, including a different-case username URL (`/user/tom` for `Tom`)
+  - [x] Legacy UUID post URL returns a clean 404 (redirect was removed in `a5bcb59`)
+  - [x] `/sitemap.xml` (52 URLs: home + 51 prod posts)
+  - [x] `/health`
 - [ ] Railway cutover checklist written
+
+Test rows created during the checks live only in local Postgres; the cutover copies Railway MySQL directly, so none of them reach prod.
 
 ## Local setup
 - Postgres: Homebrew `postgresql@17` on localhost:5432, trust auth, user `austin`
