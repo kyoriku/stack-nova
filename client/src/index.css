@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Dark palette. Tailwind's default grays bottom out at a navy near-black, so
+   dark mode gets its own scale: a dim page, slightly lifted surfaces, soft
+   borders and off-white text. Every dark:*-gray-* class picks these up.
+   Light mode keeps Tailwind's defaults. */
+.dark {
+  color-scheme: dark;
+  --color-gray-950: oklch(20% 0.006 260);   /* page, inputs, code */
+  --color-gray-900: oklch(23.5% 0.007 260); /* cards, header */
+  --color-gray-800: oklch(30% 0.008 260);   /* borders, hover, chips */
+  --color-gray-700: oklch(37% 0.009 260);   /* control borders, active tabs */
+  --color-gray-600: oklch(45% 0.01 260);
+  --color-gray-500: oklch(58% 0.012 260);
+  --color-gray-400: oklch(72% 0.012 260);   /* secondary text */
+  --color-gray-300: oklch(82% 0.01 260);
+  --color-gray-200: oklch(88% 0.007 260);   /* body text */
+  --color-gray-100: oklch(93% 0.005 260);
+  --color-blue-300: oklch(81% 0.1 255);
+  --color-blue-400: oklch(73% 0.13 255);    /* links */
+  --color-blue-600: oklch(55% 0.19 260);    /* primary */
+}
+
 @layer base {
   body {
     @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;

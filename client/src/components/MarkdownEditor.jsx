@@ -113,7 +113,7 @@ const CodeBlock = ({ children, className, showLineNumbers = false }) => {
     ...themes.vsDark,
     plain: {
       ...themes.vsDark.plain,
-      backgroundColor: '#141b24'
+      backgroundColor: 'var(--color-gray-950)'
     }
   };
 
@@ -300,7 +300,7 @@ export const MarkdownPreview = ({ content, showLineNumbers = false }) => {
 
           if (isInline) {
             return (
-              <code className="inline bg-gray-200/60 dark:bg-gray-700 px-[0.4em] py-[0.2em] rounded-md font-mono text-[85%] text-gray-900 dark:text-gray-100">
+              <code className="inline bg-gray-200/60 dark:bg-gray-800 px-[0.4em] py-[0.2em] rounded-md font-mono text-[85%] text-gray-900 dark:text-gray-100">
                 {children}
               </code>
             );
