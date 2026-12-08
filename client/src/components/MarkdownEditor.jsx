@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Highlight, themes } from 'prism-react-renderer';
@@ -195,22 +195,33 @@ const MarkdownEditor = ({
   preview = true,
   placeholder = defaultPlaceholder,
   showLineNumbers = false,
-  previewClassName = "",
   minHeight = "24rem",
   id,
   ariaLabelledBy
 }) => {
   const [showPreview, setShowPreview] = useState(false);
+  const [previewHeight, setPreviewHeight] = useState(null);
+  const textareaRef = useRef(null);
+
+  // Preview takes the textarea's exact height, so switching tabs never
+  // moves anything on the page. Long previews scroll inside the box.
+  const openPreview = () => {
+    if (textareaRef.current) {
+      setPreviewHeight(textareaRef.current.getBoundingClientRect().height);
+    }
+    setShowPreview(true);
+  };
 
   const textarea = (
     <textarea
+      ref={textareaRef}
       id={id}
       aria-labelledby={ariaLabelledBy}
       value={content}
       onChange={(e) => onChange(e.target.value)}
       rows={rows}
       style={preview ? { minHeight } : undefined}
-      className="input [field-sizing:content] min-h-[6rem] px-4 py-3 font-mono text-sm leading-6 resize-y"
+      className="input block [field-sizing:content] min-h-[6rem] px-4 py-3 font-mono text-sm leading-6 resize-y"
       placeholder={placeholder}
       disabled={disabled}
       required
@@ -232,17 +243,15 @@ const MarkdownEditor = ({
         <button type="button" aria-pressed={!showPreview} onClick={() => setShowPreview(false)} className={tabClass(!showPreview)}>
           Write
         </button>
-        <button type="button" aria-pressed={showPreview} onClick={() => setShowPreview(true)} className={tabClass(showPreview)}>
+        <button type="button" aria-pressed={showPreview} onClick={openPreview} className={tabClass(showPreview)}>
           Preview
         </button>
       </div>
 
       {showPreview ? (
         <div
-          style={{ minHeight }}
-          className={previewClassName || `rounded-lg border border-gray-300 dark:border-gray-700
-                     bg-white dark:bg-gray-950 px-4 py-3 sm:px-5 overflow-auto
-                     leading-7 text-gray-800 dark:text-gray-200`}
+          style={{ minHeight, height: previewHeight ?? undefined }}
+          className="input block px-4 py-3 overflow-auto leading-7"
         >
           {content.trim()
             ? <MarkdownPreview content={content} showLineNumbers={showLineNumbers} />
