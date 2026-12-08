@@ -36,7 +36,7 @@ const Privacy = () => (
     <ul>
       <li>
         One cookie, <code>sessionId</code>, keeps you logged in. It is only set when you log in and
-        expires after 24 hours of inactivity.
+        expires after 24 hours of inactivity, or 7 days if you tick Remember me.
       </li>
       <li>
         Your browser's local storage keeps your light or dark theme choice and unsaved drafts of
