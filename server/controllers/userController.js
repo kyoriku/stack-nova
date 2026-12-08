@@ -377,7 +377,11 @@ const userController = {
       const state = req.query.state || req.session.oauth_state;
       if (state) {
         const decodedState = JSON.parse(atob(state));
-        returnPath = decodedState.returnPath || '/dashboard';
+        // The state comes from the query string, so anyone can craft it. Only a
+        // same-site path is allowed: "@evil.com" or ".evil.com" appended to
+        // CLIENT_URL would otherwise send the user to another host.
+        const requested = decodedState.returnPath;
+        returnPath = typeof requested === 'string' && requested.startsWith('/') ? requested : '/dashboard';
 
         const maxAge = 10 * 60 * 1000;
         if (decodedState.timestamp && (Date.now() - decodedState.timestamp > maxAge)) {
