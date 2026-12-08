@@ -40,6 +40,13 @@ const userProfileQueryOptions = {
   ]
 };
 
+// Only expose safe fields in auth responses (matches checkSession)
+const toSafeUser = (user) => ({
+  id: user.id,
+  username: user.username,
+  email: user.email
+});
+
 // Helper function to set session data
 const setSessionData = (req, userId) => {
   req.session.user_id = userId;
@@ -148,7 +155,7 @@ const userController = {
         await trackSession(userData.id, req.session.id);
 
         res.status(201).json({
-          user: userData.get({ plain: true }),
+          user: toSafeUser(userData),
           message: 'User created successfully'
         });
       });
@@ -214,7 +221,7 @@ const userController = {
         await trackSession(userData.id, req.session.id);
 
         res.json({
-          user: userData.get({ plain: true }),
+          user: toSafeUser(userData),
           message: 'Logged in successfully'
         });
       });
