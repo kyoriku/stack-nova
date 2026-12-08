@@ -15,7 +15,7 @@ const cacheMiddleware = async (req, res, next) => {
     } else if (req.baseUrl.includes('comments')) {
       cacheKey = `comments:${req.params.postId}`;
     } else if (req.baseUrl.includes('users') && req.path.includes('/profile/')) {
-      cacheKey = `user:profile:${req.params.username}`;
+      cacheKey = `user:profile:${req.params.username.toLowerCase()}`;
     }
 
     if (process.env.NODE_ENV === 'development') {

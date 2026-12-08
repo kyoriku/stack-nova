@@ -140,7 +140,7 @@ const redisService = {
   async clearUserProfileCache(username) {
     try {
       if (!client.isReady) return;
-      await client.del(`user:profile:${username}`);
+      await client.del(`user:profile:${String(username).toLowerCase()}`);
 
       if (process.env.NODE_ENV === 'development') {
         console.log('\x1b[36m%s\x1b[0m', `Cleared profile cache for user:`, username);

@@ -27,7 +27,7 @@ User.init(
     username: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true,
+      // Uniqueness is case-insensitive via the lower(username) index below
     },
     email: {
       type: DataTypes.STRING,
@@ -35,6 +35,10 @@ User.init(
       unique: true,
       validate: {
         isEmail: true,
+      },
+      // Store emails lowercased so lookups and the unique check ignore case
+      set(value) {
+        this.setDataValue('email', typeof value === 'string' ? value.trim().toLowerCase() : value);
       },
     },
     password: {
@@ -95,6 +99,12 @@ User.init(
     },
     // Add unique constraint for OAuth users
     indexes: [
+      {
+        // MySQL's collation made usernames case-insensitive; keep that on Postgres
+        unique: true,
+        name: 'user_username_lower_unique',
+        fields: [sequelize.fn('lower', sequelize.col('username'))]
+      },
       {
         unique: true,
         fields: ['oauth_id', 'auth_provider'],

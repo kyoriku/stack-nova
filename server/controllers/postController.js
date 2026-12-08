@@ -43,12 +43,6 @@ const postQueryOptions = {
   ]
 };
 
-// Helper function to determine if a string is a UUID
-const isUUID = (str) => {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  return uuidRegex.test(str);
-};
-
 const postController = {
   // Get all posts
   getAllPosts: asyncHandler(async (req, res) => {
@@ -232,8 +226,10 @@ const postController = {
       );
     }
 
+    // Only title and content are editable; never take ids or ownership from the request body
+    const updateData = { title: req.body.title, content: req.body.content };
+
     // If title is changing, generate new slug with retry logic
-    const updateData = { ...req.body };
 
     if (req.body.title && req.body.title !== post.title) {
       const baseSlug = generateSlug(req.body.title);

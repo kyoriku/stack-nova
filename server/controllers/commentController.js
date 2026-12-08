@@ -2,6 +2,7 @@ const { Comment, User, Post } = require('../models');
 const redisService = require('../config/redisCache');
 const { AppError, asyncHandler } = require('../middleware/errorHandler');
 const ERROR_CODES = require('../constants/errorCodes');
+const { isUUID } = require('../utils/uuidUtils');
 
 // Helper function to handle common Redis cache operations
 async function clearCaches(postId, userId, username) {
@@ -63,6 +64,14 @@ const commentController = {
       );
     }
 
+    if (!isUUID(postId)) {
+      throw new AppError(
+        'Post not found',
+        404,
+        ERROR_CODES.POST_NOT_FOUND
+      );
+    }
+
     // Verify user exists
     const user = await User.findByPk(userId, {
       attributes: ['username']
@@ -121,6 +130,14 @@ const commentController = {
       );
     }
 
+    if (!isUUID(commentId)) {
+      throw new AppError(
+        'Comment not found',
+        404,
+        ERROR_CODES.COMMENT_NOT_FOUND
+      );
+    }
+
     // Find comment and verify ownership
     const comment = await Comment.findOne({
       where: {
@@ -164,6 +181,14 @@ const commentController = {
         'You must be logged in to delete a comment',
         401,
         ERROR_CODES.UNAUTHORIZED
+      );
+    }
+
+    if (!isUUID(commentId)) {
+      throw new AppError(
+        'Comment not found',
+        404,
+        ERROR_CODES.COMMENT_NOT_FOUND
       );
     }
 

@@ -1,0 +1,54 @@
+# MySQL to Postgres migration
+
+Goal: move StackNova's database from MySQL to Postgres on Railway to cut costs. The site stays live; everything is rehearsed locally first.
+
+Rules: work on `update/postgres-migration`, don't push or merge until cutover, don't touch Railway or production data (the owner does the cutover).
+
+## Code changes
+- [x] `mysql2` replaced by `pg` + `pg-hstore` (`mysql2` kept as a devDependency for the copy script; remove after cutover)
+- [x] `config/connection.js`: `postgres` dialect, `DB_HOST`/`DB_PORT` (default localhost/5432), SSL only on the `DATABASE_URL` branch (`DB_SSL=false` turns it off)
+- [x] `db/schema.sql` is a Postgres `CREATE DATABASE`
+- [x] One-off slug scripts removed (were gitignored in `server/db-migration/`; moved to the macOS Trash)
+- [x] Emails stored lowercased (model setter) and lowercased on login and Google OAuth lookup
+- [x] Usernames case-insensitive like MySQL: unique index on `lower(username)`, case-insensitive profile lookup, profile cache keys lowercased
+- [x] UUID guards: comment `PUT`/`DELETE /:id` and comment `post_id` (`utils/uuidUtils.js`)
+- [x] Mass-assignment fixes: `createUser` takes only username/email/password, `updatePost` only title/content
+- [x] `seeds/seed.js` imported a missing `config/redis`; now `config/redisCache`
+- [x] `scripts/copy-mysql-to-postgres.js`: pre-flight checks, copy in one transaction, row and timestamp verification
+  - Pre-flight fails on emails/usernames differing only by case, orphaned FKs, or source columns with data that the models don't have
+  - Source columns missing from the models but NULL in every row are skipped (local MySQL `user` has stray all-NULL `user_id`/`post_id` from old `sync({ alter })` runs; prod may too)
+
+## Local rehearsal
+- [x] App boots against an empty local Postgres and `sync()` builds the schema
+- [x] Seed runs on Postgres
+- [x] API smoke test on seeded Postgres: mixed-case signup/login, case-insensitive duplicate username/email rejected, profile by other-case URL, UUID guards return 404, slug collisions get -1/-2, update ignores injected `user_id`/`id`, comment CRUD, sitemap, health
+- [x] Copy script tested end to end from old local MySQL dev data into a scratch Postgres DB (verification passed, rerun refused)
+- [ ] Owner loads a copy of prod into local MySQL (`stacknova_db`, dropped and recreated first)
+- [ ] Copy script `--check` passes against the prod copy (no case collisions, no orphans)
+- [ ] Copy script runs and verifies
+- [ ] Browser checks against Postgres:
+  - [ ] Email/password login, including a mixed-case email
+  - [ ] Google OAuth (owner signs in; set `CLIENT_URL=http://localhost:5173` first)
+  - [ ] Post create, edit, delete, including slug collisions
+  - [ ] Comment create, edit, delete
+  - [ ] Profile pages, including a different-case username URL
+  - [ ] Legacy UUID post URL returns a clean 404 (redirect was removed in `a5bcb59`)
+  - [ ] `/sitemap.xml`
+  - [ ] `/health`
+- [ ] Railway cutover checklist written
+
+## Local setup
+- Postgres: Homebrew `postgresql@17` on localhost:5432, trust auth, user `austin`
+- `server/.env.development` (gitignored) points `DB_*` at local Postgres; the old MySQL credentials are kept there as comments
+- Local `stacknova_db` in Postgres currently holds seed + smoke-test data: drop and recreate it before the copy
+- MySQL: Homebrew `mysql` (start with `brew services run mysql`)
+- Client dev server runs on port 5173 (3000 is used by another project); see `.claude/launch.json` (gitignored)
+
+## Running the copy locally
+```bash
+cd server
+MYSQL_URL=mysql://root:URL_ENCODED_PASSWORD@localhost:3306/stacknova_db \
+POSTGRES_URL=postgres://localhost:5432/stacknova_db \
+DB_SSL=false node scripts/copy-mysql-to-postgres.js --check
+```
+Drop `--check` to copy. The target must be empty; the script refuses otherwise.

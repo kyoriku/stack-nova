@@ -47,6 +47,15 @@ const toSafeUser = (user) => ({
   email: user.email
 });
 
+// Case-insensitive username match (MySQL's collation did this implicitly)
+const usernameMatches = (username) =>
+  sequelize.where(
+    sequelize.fn('lower', sequelize.col('user.username')),
+    String(username).toLowerCase()
+  );
+
+const normalizeEmail = (email) => String(email).trim().toLowerCase();
+
 // Helper function to set session data
 const setSessionData = (req, userId) => {
   req.session.user_id = userId;
@@ -105,13 +114,13 @@ const generateUniqueUsername = async (email, displayName) => {
     let username = baseUsername;
     let counter = 1;
 
-    if (!(await User.findOne({ where: { username } }))) {
+    if (!(await User.findOne({ where: usernameMatches(username) }))) {
       return username;
     }
 
     while (counter <= 999) {
       username = `${baseUsername}${counter}`;
-      if (!(await User.findOne({ where: { username } }))) {
+      if (!(await User.findOne({ where: usernameMatches(username) }))) {
         return username;
       }
       counter++;
@@ -124,7 +133,9 @@ const generateUniqueUsername = async (email, displayName) => {
 const userController = {
   // Create new user with session regeneration
   createUser: asyncHandler(async (req, res, next) => {
-    const userData = await User.create(req.body);
+    // Only accept the signup fields; ids and auth_provider are never client-controlled
+    const { username, email, password } = req.body;
+    const userData = await User.create({ username, email, password });
 
     await redisService.clearUserProfileCache(userData.username);
 
@@ -175,7 +186,7 @@ const userController = {
     }
 
     const userData = await User.findOne({
-      where: { email }
+      where: { email: normalizeEmail(email) }
     });
 
     if (!userData || !(await userData.checkPassword(password))) {
@@ -340,7 +351,7 @@ const userController = {
     }
 
     const userData = await User.findOne({
-      where: { username },
+      where: usernameMatches(username),
       ...userProfileQueryOptions
     });
 
@@ -358,7 +369,7 @@ const userController = {
   // Handle Google OAuth callback
   googleCallback: asyncHandler(async (req, res, next) => {
     const { id, emails, photos, displayName } = req.user;
-    const email = emails[0].value;
+    const email = normalizeEmail(emails[0].value);
 
     // Extract return path from state parameter
     let returnPath = '/dashboard';

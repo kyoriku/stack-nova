@@ -32,3 +32,6 @@ server/db-migration
 
 # Build output
 client/dist/
+
+# Claude Code
+.claude/
