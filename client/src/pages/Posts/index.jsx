@@ -181,20 +181,15 @@ const Posts = () => {
       <section className="max-w-3xl mx-auto pb-8">
         <header className="mb-6 space-y-4">
           <div className="flex items-end justify-between gap-4">
-            <div>
-              <h1 className="page-title">
-                {localSearchTerm
-                  ? "Search results"
-                  : filter === 'unanswered'
-                    ? "Unanswered posts"
-                    : sort === 'discussed' ? "Most discussed posts" : "Latest posts"}
-              </h1>
-              {localSearchTerm && (
-                <p className="page-subtitle">
-                  {`Results for "${localSearchTerm}"`}
-                </p>
-              )}
-            </div>
+            {/* No "Results for ..." line under the title: the search box already shows the
+                term, and a line that appears while typing pushes the page down */}
+            <h1 className="page-title">
+              {localSearchTerm
+                ? "Search results"
+                : filter === 'unanswered'
+                  ? "Unanswered posts"
+                  : sort === 'discussed' ? "Most discussed posts" : "Latest posts"}
+            </h1>
             <Link to="/new-post" className="btn btn-primary flex-shrink-0">
               <Plus size={16} aria-hidden="true" />
               New post
