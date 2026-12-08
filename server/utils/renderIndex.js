@@ -31,7 +31,7 @@ const decodeEntities = (value) => String(value)
   .replace(/&amp;/g, '&');
 
 const buildTags = ({ title, description, canonicalPath, type, image }) => {
-  const fullTitle = title ? `${title} - ${SITE_NAME}` : SITE_NAME;
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const url = `${SITE_URL}${canonicalPath}`;
   const tag = (attr, key, content) =>
     `<meta ${attr}="${key}" content="${escapeHtml(content)}" data-react-helmet="true">`;
