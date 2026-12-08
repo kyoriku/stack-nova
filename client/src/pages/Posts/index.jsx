@@ -203,13 +203,15 @@ const Posts = () => {
             lastBrowsePage={localSearchTerm ? lastBrowsePage : null}
           />
 
-          {!isLoading && !error && (
+          {/* Shown while loading too (with a placeholder count), so the list
+              doesn't get pushed down when the posts arrive */}
+          {!error && (
             <FeedControls
               filter={filter}
               sort={sort}
               onFilterChange={handleFilterChange}
               onSortChange={handleSortChange}
-              count={filteredPosts.length}
+              count={isLoading ? null : filteredPosts.length}
             />
           )}
         </header>
