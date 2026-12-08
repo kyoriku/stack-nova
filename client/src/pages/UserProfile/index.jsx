@@ -8,6 +8,7 @@ import NotFound from '../NotFound';
 import { SEO } from '../../components/SEO';
 import { useQueryClient } from '@tanstack/react-query';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import { Avatar } from '../../components/Avatar';
 
 const UserProfile = () => {
   const { username } = useParams();
@@ -83,15 +84,18 @@ const UserProfile = () => {
         jsonLd={generateJsonLd(user)}
       />
 
-      <header className="mb-8">
-        <h1 className="page-title">{user.username}</h1>
-        <p className="mt-2 flex flex-wrap gap-x-2 meta">
-          <span>Joined {userStats.memberSince}</span>
-          <span aria-hidden="true">·</span>
-          <span>{userStats.totalPosts} {userStats.totalPosts === 1 ? 'post' : 'posts'}</span>
-          <span aria-hidden="true">·</span>
-          <span>{userStats.totalComments} {userStats.totalComments === 1 ? 'comment' : 'comments'}</span>
-        </p>
+      <header className="mb-8 flex items-center gap-4">
+        <Avatar name={user.username} size="lg" />
+        <div>
+          <h1 className="page-title">{user.username}</h1>
+          <p className="mt-1 flex flex-wrap gap-x-2 meta">
+            <span>Joined {userStats.memberSince}</span>
+            <span aria-hidden="true">·</span>
+            <span>{userStats.totalPosts} {userStats.totalPosts === 1 ? 'post' : 'posts'}</span>
+            <span aria-hidden="true">·</span>
+            <span>{userStats.totalComments} {userStats.totalComments === 1 ? 'comment' : 'comments'}</span>
+          </p>
+        </div>
       </header>
 
       <UserPosts posts={user.posts || []} prefetchPost={prefetchPost} />

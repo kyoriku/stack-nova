@@ -37,7 +37,7 @@
    utility on the same element (w-full, px-6, ...) can still override them. */
 @layer components {
   .page-title {
-    @apply text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white;
+    @apply text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-white;
   }
 
   .page-subtitle {
@@ -45,7 +45,7 @@
   }
 
   .section-title {
-    @apply text-xl font-semibold text-gray-900 dark:text-white;
+    @apply text-lg font-semibold tracking-tight text-gray-900 dark:text-white;
   }
 
   .card {

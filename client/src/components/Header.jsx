@@ -138,11 +138,11 @@ const Header = () => {
   const navLinks = (
     <>
       <Link to="/" className={linkClasses('/')} onMouseEnter={() => prefetchPosts()}>
-        <List size={18} aria-hidden="true" />
+        <List size={18} aria-hidden="true" className="md:hidden" />
         Posts
       </Link>
       <Link to="/dashboard" className={linkClasses('/dashboard')} onMouseEnter={() => prefetchDashboard()}>
-        <LayoutDashboard size={18} aria-hidden="true" />
+        <LayoutDashboard size={18} aria-hidden="true" className="md:hidden" />
         Dashboard
       </Link>
       <Link
@@ -150,7 +150,7 @@ const Header = () => {
         className={linkClasses(`/user/${user?.username}`)}
         onMouseEnter={() => prefetchUserProfile(user?.username)}
       >
-        <User size={18} aria-hidden="true" />
+        <User size={18} aria-hidden="true" className="md:hidden" />
         Profile
       </Link>
       <button
@@ -160,7 +160,7 @@ const Header = () => {
         }}
         className={`${linkClasses('')} cursor-pointer`}
       >
-        <LogOut size={18} aria-hidden="true" />
+        <LogOut size={18} aria-hidden="true" className="md:hidden" />
         Log out
       </button>
     </>
@@ -168,8 +168,8 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-800">
-      <nav ref={navRef} className="container mx-auto px-4" aria-label="Main">
-        <div className="flex justify-between items-center h-16">
+      <nav ref={navRef} className="mx-auto max-w-[50rem] px-4" aria-label="Main">
+        <div className="flex justify-between items-center h-14">
           <Link
             to="/"
             className="flex items-center gap-2 text-xl font-bold tracking-tight
@@ -192,7 +192,7 @@ const Header = () => {
             {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5">
             {isAuthenticated ? navLinks : (
               <div className="flex items-center gap-2">
                 <Link to="/login" className="btn btn-secondary">
@@ -214,8 +214,8 @@ const Header = () => {
         {isMenuOpen && (
           <div
             id="mobile-nav"
-            className="md:hidden fixed inset-x-0 top-16 z-50 flex flex-col gap-1 p-4
-                     max-h-[calc(100vh-4rem)] overflow-y-auto
+            className="md:hidden fixed inset-x-0 top-14 z-50 flex flex-col gap-1 p-4
+                     max-h-[calc(100vh-3.5rem)] overflow-y-auto
                      bg-white border-b border-gray-200 shadow-lg
                      dark:bg-gray-900 dark:border-gray-800"
           >

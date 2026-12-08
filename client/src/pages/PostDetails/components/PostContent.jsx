@@ -3,6 +3,7 @@ import { Pencil } from 'lucide-react';
 import { MarkdownPreview } from '../../../components/MarkdownEditor';
 import { usePrefetchUserProfile } from '../hooks/usePrefetchUserProfile';
 import { ResponsiveDate } from '../../../components/ResponsiveDate';
+import { Avatar } from '../../../components/Avatar';
 
 export const PostContent = ({ post, isOwner }) => {
   const prefetchUserProfile = usePrefetchUserProfile();
@@ -10,12 +11,13 @@ export const PostContent = ({ post, isOwner }) => {
 
   return (
     <article>
-      <header className="mb-6">
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-gray-900 dark:text-white">
+      <header className="mb-8">
+        <h1 className="text-[1.75rem] sm:text-4xl font-semibold tracking-tight leading-tight text-balance text-gray-900 dark:text-white">
           {post.title}
         </h1>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 meta">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 meta">
+          <Avatar name={post.user.username} />
           <Link
             to={`/user/${post.user.username}`}
             className="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"

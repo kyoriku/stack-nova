@@ -3,6 +3,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { MarkdownPreview } from '../../../components/MarkdownEditor';
 import { usePrefetchUserProfile } from '../hooks/usePrefetchUserProfile';
 import { ResponsiveDate } from '../../../components/ResponsiveDate';
+import { Avatar } from '../../../components/Avatar';
 
 export const CommentItem = ({ comment, currentUserId, onEdit, onDelete, isEditingAny }) => {
   const prefetchUserProfile = usePrefetchUserProfile();
@@ -11,6 +12,7 @@ export const CommentItem = ({ comment, currentUserId, onEdit, onDelete, isEditin
     <article className="px-5 py-5 sm:px-6">
       <div className="mb-2 flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2 meta">
+          <Avatar name={comment.user.username} />
           <Link
             to={`/user/${comment.user.username}`}
             className="font-medium text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
