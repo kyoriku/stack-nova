@@ -13,6 +13,7 @@ const { botHoneypot } = require('./middleware/botHoneypot');
 const faviconHeaders = require('./middleware/favicon');
 const { errorHandler } = require('./middleware/errorHandler');
 const requestLogger = require('./middleware/requestLogger');
+const { renderIndex } = require('./utils/renderIndex');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -65,16 +66,22 @@ createSessionConfig(isProd).then((sessionConfig) => {
 
   // Static files
   if (isProd) {
-    app.use(express.static(path.join(__dirname, '../client/dist')));
+    // index: false so '/' goes through the catch-all and gets its meta tags
+    app.use(express.static(path.join(__dirname, '../client/dist'), { index: false }));
   }
 
   // API routes
   app.use(routes);
 
   // SPA catch-all
-  app.get('*', (req, res) => {
+  app.get('*', async (req, res, next) => {
     if (isProd) {
-      res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+      try {
+        const { status, html } = await renderIndex(req.path);
+        res.status(status).type('html').send(html);
+      } catch (error) {
+        next(error);
+      }
     } else {
       res.status(404).json({ error: 'Not Found' });
     }
