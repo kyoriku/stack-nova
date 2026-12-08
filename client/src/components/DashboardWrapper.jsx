@@ -1,9 +1,10 @@
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import Dashboard from '../pages/Dashboard';
 import LoadingSpinner from './LoadingSpinner';
 import { ErrorBoundary } from './ErrorBoundary';
 import { useAuth } from '../context/AuthContext';
+
+const Dashboard = lazy(() => import('../pages/Dashboard'));
 
 const DashboardWrapper = () => {
   const queryClient = useQueryClient();

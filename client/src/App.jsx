@@ -1,16 +1,19 @@
+import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { RootLayout } from "./components/RootLayout";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Posts from "./pages/Posts";
-import PostDetails from "./pages/PostDetails";
 import Login from "./pages/Login";
 import Signup from "./pages/SignUp";
-import NewPost from "./pages/NewPost";
-import EditPost from "./pages/EditPost";
 import NotFound from "./pages/NotFound";
 import DashboardWrapper from "./components/DashboardWrapper";
 import UserProfileWrapper from "./components/UserProfileWrapper";
+
+// Routes that render markdown pull in the Prism editor, so load them on demand
+const PostDetails = lazy(() => import("./pages/PostDetails"));
+const NewPost = lazy(() => import("./pages/NewPost"));
+const EditPost = lazy(() => import("./pages/EditPost"));
 
 const router = createBrowserRouter([
   {

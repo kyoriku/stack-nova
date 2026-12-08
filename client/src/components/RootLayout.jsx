@@ -1,4 +1,4 @@
-import { useMemo, useRef, useEffect } from 'react';
+import { useMemo, useRef, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@ta
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from './ScrollToTop';
+import LoadingSpinner from './LoadingSpinner';
 
 // QueryClient with auth integration
 const QueryClientWithAuth = ({ children }) => {
@@ -69,7 +70,9 @@ export const RootLayout = () => {
                         flex flex-col">
             <Header />
             <main className="flex-grow container mx-auto px-4 py-8">
-              <Outlet />
+              <Suspense fallback={<LoadingSpinner />}>
+                <Outlet />
+              </Suspense>
             </main>
             <Footer />
           </div>
