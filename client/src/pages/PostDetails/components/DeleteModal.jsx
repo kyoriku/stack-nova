@@ -12,10 +12,9 @@ export const DeleteModal = ({
     <div className="fixed inset-0 bg-white/50 dark:bg-black/50 backdrop-blur-sm 
                   flex items-center justify-center z-50 p-4"
       onClick={onClose}>
-      <div className="relative bg-gradient-to-br from-white to-gray-50/50 
+      <div onClick={(e) => e.stopPropagation()} className="relative bg-gradient-to-br from-white to-gray-50/50 
                     dark:from-gray-800 dark:to-gray-800/50
                     rounded-2xl p-6 max-w-sm w-full
-                    onClick={(e) => e.stopPropagation()}
                     shadow-2xl shadow-gray-900/10 dark:shadow-black/40
                     border-2 border-gray-200/60 dark:border-gray-700/60
                     overflow-hidden">
