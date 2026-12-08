@@ -63,11 +63,7 @@ export const RootLayout = () => {
       <ThemeProvider>
         <QueryClientWithAuth>
           <ScrollToTop />
-          <div className="min-h-screen bg-gray-100
-                        bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20
-                        dark:from-gray-900 dark:via-gray-900 dark:to-gray-800
-                        transition-colors duration-200 
-                        flex flex-col">
+          <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-grow container mx-auto px-4 py-8">
               <Suspense fallback={<LoadingSpinner />}>
