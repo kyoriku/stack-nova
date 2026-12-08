@@ -81,22 +81,19 @@ const Login = () => {
   return (
     <>
       <SEO
-        title="Log In"
-        description="Sign in to your StackNova account to post questions, share solutions, and engage with the developer community."
+        title="Log in"
+        description="Log in to your StackNova account to post questions, share solutions, and engage with the developer community."
         canonicalPath="/login"
         noIndex={true}
       />
 
       <div className="max-w-md mx-auto">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-black bg-gradient-to-r 
-                       from-gray-900 via-blue-800 to-purple-800 
-                       dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                       bg-clip-text text-transparent mb-2">
-            Welcome Back
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+            Log in
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Log in to continue to StackNova
+            Welcome back to StackNova
           </p>
         </div>
 
@@ -130,11 +127,6 @@ const Login = () => {
                       shadow-lg shadow-gray-900/5 dark:shadow-black/20
                       overflow-hidden">
 
-          {/* Decorative gradient accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 
-                        bg-gradient-to-br from-blue-500/5 to-purple-500/5
-                        dark:from-blue-500/10 dark:to-purple-500/10
-                        rounded-full blur-3xl -z-0" />
 
           <div className="relative z-10 space-y-6">
             {/* Google Login Button */}
@@ -260,10 +252,7 @@ const Login = () => {
                          dark:from-blue-600 dark:to-purple-600
                          text-white font-semibold
                          hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                         hover:scale-105
-                         focus:outline-none focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
-                         disabled:opacity-50 disabled:cursor-not-allowed
-                         disabled:hover:scale-100 disabled:hover:shadow-none
+                         disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
                          flex items-center justify-center 
                          transition-all duration-200 cursor-pointer"
               >

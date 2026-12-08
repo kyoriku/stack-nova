@@ -18,11 +18,6 @@ export const DeleteModal = ({
                     border-2 border-gray-200/60 dark:border-gray-700/60
                     overflow-hidden">
 
-        {/* Background gradient accent */}
-        <div className="absolute top-0 right-0 w-32 h-32 
-                      bg-gradient-to-br from-red-500/10 to-red-600/10
-                      dark:from-red-500/20 dark:to-red-600/20
-                      rounded-full blur-3xl -z-0" />
 
         <div className="relative z-10">
           <div className="flex justify-between items-start mb-4">
@@ -33,7 +28,7 @@ export const DeleteModal = ({
                 <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                Delete Post
+                Delete post
               </h3>
             </div>
             <button
@@ -75,9 +70,7 @@ export const DeleteModal = ({
                        hover:from-red-600 hover:to-red-700
                        text-white font-semibold text-sm
                        hover:shadow-lg hover:shadow-red-500/30
-                       hover:scale-105
-                       disabled:opacity-50 disabled:cursor-not-allowed 
-                       disabled:hover:scale-100 disabled:hover:shadow-none
+                       disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
                        cursor-pointer min-w-[85px]
                        transition-all duration-200"
             >

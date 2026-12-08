@@ -127,7 +127,7 @@ const CodeBlock = ({ children, className, showLineNumbers = false }) => {
                  text-gray-500 hover:text-gray-700 
                  dark:text-gray-400 dark:hover:text-gray-200 
                  transition-colors duration-150 
-                 focus:outline-none cursor-pointer"
+                 cursor-pointer"
         title={copied ? 'Copied!' : 'Copy to clipboard'}
         aria-label={copied ? 'Copied!' : 'Copy to clipboard'}
       >
@@ -196,13 +196,17 @@ const MarkdownEditor = ({
   placeholder = defaultPlaceholder,
   showLineNumbers = false,
   previewClassName = "",
-  minHeight = "24rem"
+  minHeight = "24rem",
+  id,
+  ariaLabelledBy
 }) => {
   const [showPreview, setShowPreview] = useState(false);
 
   if (!preview) {
     return (
       <textarea
+        id={id}
+        aria-labelledby={ariaLabelledBy}
         value={content}
         onChange={(e) => onChange(e.target.value)}
         rows={rows}
@@ -268,6 +272,8 @@ const MarkdownEditor = ({
           </div>
         ) : (
           <textarea
+            id={id}
+            aria-labelledby={ariaLabelledBy}
             value={content}
             onChange={(e) => onChange(e.target.value)}
             rows={rows}

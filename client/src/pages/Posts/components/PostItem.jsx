@@ -20,7 +20,7 @@ export const PostItem = ({ post, prefetchPost }) => {
                       hover:border-blue-300 dark:hover:border-blue-500/50
                       transition-all duration-300 ease-out
                       hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/20
-                      hover:-translate-y-1
+                      motion-safe:hover:-translate-y-0.5
                       shadow-sm shadow-gray-900/5 dark:shadow-black/20
                       overflow-hidden
                       before:absolute before:inset-0 before:rounded-2xl
@@ -34,10 +34,8 @@ export const PostItem = ({ post, prefetchPost }) => {
             <h2
               id={`post-title-${post.slug}`}
               className="text-xl font-bold text-gray-900 dark:text-white mb-2
-                       group-hover:text-transparent group-hover:bg-clip-text 
-                       group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600
-                       dark:group-hover:from-blue-400 dark:group-hover:to-purple-400
-                       transition-none
+                       group-hover:text-blue-600 dark:group-hover:text-blue-400
+                       transition-colors
                        leading-tight"
             >
               {post.title}
@@ -82,13 +80,6 @@ export const PostItem = ({ post, prefetchPost }) => {
             </div>
           </div>
 
-          {/* Decorative corner accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 
-                        bg-gradient-to-br from-blue-500/5 to-purple-500/5
-                        dark:from-blue-500/10 dark:to-purple-500/10
-                        rounded-full blur-3xl
-                        group-hover:scale-150 transition-transform duration-500
-                        -z-0" />
         </div>
       </Link>
     </article>

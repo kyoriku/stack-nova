@@ -27,10 +27,6 @@ export const SearchBar = ({
 
   return (
     <div aria-label="Search posts" className="w-full relative group">
-      {/* Glow effect on hover */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 
-                    rounded-2xl opacity-0 group-hover:opacity-100 blur-xl 
-                    transition-opacity duration-500 -z-10" />
 
       <div role="search" className="relative">
         <label htmlFor="search-input" className="sr-only">Search posts</label>
@@ -63,7 +59,6 @@ export const SearchBar = ({
             className="absolute inset-y-0 right-0 pr-4 flex items-center 
                        text-gray-400 hover:text-gray-600 
                        dark:text-gray-500 dark:hover:text-gray-300
-                       hover:scale-110
                        cursor-pointer transition-all duration-200 z-10"
             aria-label={clearButtonTitle}
           >

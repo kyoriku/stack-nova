@@ -30,15 +30,6 @@ function NotFound({
                       shadow-xl shadow-gray-900/5 dark:shadow-black/20
                       overflow-hidden">
 
-          {/* Decorative gradient accents */}
-          <div className="absolute top-0 left-1/4 w-32 h-32 
-                        bg-gradient-to-br from-blue-500/10 to-purple-500/10
-                        dark:from-blue-500/20 dark:to-purple-500/20
-                        rounded-full blur-3xl -z-0" />
-          <div className="absolute bottom-0 right-1/4 w-32 h-32 
-                        bg-gradient-to-br from-purple-500/10 to-blue-500/10
-                        dark:from-purple-500/20 dark:to-blue-500/20
-                        rounded-full blur-3xl -z-0" />
 
           <div className="relative z-10">
             {/* Error icon */}
@@ -50,10 +41,7 @@ function NotFound({
             </div>
 
             {/* Error code */}
-            <h1 className="text-7xl font-black bg-gradient-to-r 
-                         from-gray-900 via-blue-800 to-purple-800 
-                         dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                         bg-clip-text text-transparent mb-4">
+            <h1 className="text-7xl font-black text-gray-900 dark:text-white mb-4">
               {code}
             </h1>
 
@@ -77,7 +65,6 @@ function NotFound({
                        dark:from-blue-600 dark:to-purple-600
                        text-white font-semibold
                        hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                       hover:scale-105
                        transition-all duration-200"
             >
               <Home size={18} />

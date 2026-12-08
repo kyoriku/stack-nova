@@ -29,10 +29,8 @@ export const FormActions = ({ isSubmitting, isDisabled, actionText = 'Save' }) =
                  dark:from-blue-600 dark:to-purple-600
                  text-white font-semibold text-sm
                  hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                 hover:scale-105
                  transition-all duration-200 cursor-pointer 
-                 disabled:opacity-50 disabled:cursor-not-allowed
-                 disabled:hover:scale-100 disabled:hover:shadow-none
+                 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
                  min-w-[130px] flex items-center justify-center"
       >
         {isSubmitting ? (

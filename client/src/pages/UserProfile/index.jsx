@@ -85,12 +85,9 @@ const UserProfile = () => {
       />
 
       <header className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-1">
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1">
           {user.username}
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Member activity and contributions
-        </p>
       </header>
 
       <UserStats stats={userStats} />

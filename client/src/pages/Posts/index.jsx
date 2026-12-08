@@ -129,7 +129,7 @@ const Posts = () => {
   return (
     <>
       <SEO
-        title={localSearchTerm ? `${localSearchTerm} - Search Results` : ""}
+        title={localSearchTerm ? `${localSearchTerm} - Search results` : ""}
         description="Discover and engage with the latest programming insights, technical solutions, and developer discussions on StackNova. Share your knowledge and connect with a community of passionate developers."
         canonicalPath=""
         jsonLd={jsonLd}
@@ -139,18 +139,14 @@ const Posts = () => {
         <header className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
             <div>
-              <h1 className="text-4xl font-black bg-gradient-to-r 
-                           from-gray-900 via-blue-800 to-purple-800 
-                           dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                           bg-clip-text text-transparent mb-1">
-                {localSearchTerm ? "Search Results" : "Latest Posts"}
+              <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1">
+                {localSearchTerm ? "Search results" : "Latest posts"}
               </h1>
-              <p className="text-gray-600 dark:text-gray-400">
-                {localSearchTerm 
-                  ? `Searching for "${localSearchTerm}"`
-                  : "Discover insights from our community"
-                }
-              </p>
+              {localSearchTerm && (
+                <p className="text-gray-600 dark:text-gray-400">
+                  {`Searching for "${localSearchTerm}"`}
+                </p>
+              )}
             </div>
           </div>
 
@@ -170,6 +166,7 @@ const Posts = () => {
           error={error}
           posts={paginatedPosts}
           prefetchPost={prefetchPost}
+          isSearching={!!localSearchTerm}
         />
 
         {totalPages > 1 && (

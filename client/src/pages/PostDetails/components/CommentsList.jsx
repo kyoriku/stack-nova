@@ -22,10 +22,7 @@ export const CommentsList = ({
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-black bg-gradient-to-r 
-                     from-gray-900 via-blue-800 to-purple-800 
-                     dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                     bg-clip-text text-transparent
+        <h2 className="text-2xl font-black text-gray-900 dark:text-white
                      flex items-center gap-2">
           <MessageSquare size={24} className="text-gray-900 dark:text-gray-100" />
           Comments

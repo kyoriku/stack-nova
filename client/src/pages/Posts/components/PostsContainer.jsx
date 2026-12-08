@@ -2,7 +2,7 @@ import { PostsSkeletonLoader } from './PostsSkeletonLoader';
 import { PostsList } from './PostsList';
 import { AlertCircle, Frown } from 'lucide-react';
 
-export const PostsContainer = ({ isLoading, error, posts, prefetchPost }) => {
+export const PostsContainer = ({ isLoading, error, posts, prefetchPost, isSearching }) => {
   if (isLoading) return <PostsSkeletonLoader />;
 
   if (error) return (
@@ -41,11 +41,13 @@ export const PostsContainer = ({ isLoading, error, posts, prefetchPost }) => {
         <Frown className="w-8 h-8 text-gray-400 dark:text-gray-500" />
       </div>
       <p className="text-gray-500 dark:text-gray-400 text-lg font-semibold mb-1">
-        No posts found
+        {isSearching ? 'No posts match your search' : 'No posts yet'}
       </p>
-      <p className="text-gray-400 dark:text-gray-500 text-sm">
-        Try adjusting your search terms
-      </p>
+      {isSearching && (
+        <p className="text-gray-400 dark:text-gray-500 text-sm">
+          Try different keywords
+        </p>
+      )}
     </div>
   );
 

@@ -22,7 +22,6 @@ const GoogleLoginButton = ({ returnPath, text = "Continue with Google" }) => {
                hover:bg-gray-50 dark:hover:bg-gray-700/50
                hover:border-gray-300 dark:hover:border-gray-600
                hover:shadow-lg hover:shadow-gray-900/5 dark:hover:shadow-black/20
-               focus:outline-none focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/30
                transition-all duration-200 cursor-pointer font-semibold"
     >
       <svg className="w-5 h-5" viewBox="0 0 24 24">

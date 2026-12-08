@@ -132,7 +132,7 @@ const Dashboard = () => {
           itemType="Post"
         />
 
-        <Header username={user?.username} />
+        <Header />
 
         <PostsList
           posts={paginatedPosts}

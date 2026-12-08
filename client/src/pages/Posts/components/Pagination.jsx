@@ -31,9 +31,7 @@ export const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         role="status"
       >
         Page{' '}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r 
-                       from-blue-600 to-purple-600 
-                       dark:from-blue-400 dark:to-purple-400 font-bold">
+        <span className="text-blue-600 dark:text-blue-400 font-bold">
           {currentPage}
         </span>
         {' '}of{' '}
@@ -52,9 +50,8 @@ export const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                  text-white
                  border-2 border-transparent
                  hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                 hover:scale-105
                  disabled:opacity-40 disabled:cursor-not-allowed 
-                 disabled:hover:shadow-none disabled:hover:scale-100
+                 disabled:hover:shadow-none
                  cursor-pointer
                  font-semibold text-sm
                  transition-all duration-200"

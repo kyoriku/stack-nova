@@ -15,18 +15,16 @@ export const CommentForm = ({
 
   return (
     <div className="mb-8">
-      <h4
+      <h2
         id="comment-form"
-        className="text-2xl font-black bg-gradient-to-r 
-                 from-gray-900 via-blue-800 to-purple-800 
-                 dark:from-gray-100 dark:via-blue-300 dark:to-purple-300
-                 bg-clip-text text-transparent mb-4"
+        className="text-2xl font-black text-gray-900 dark:text-white mb-4"
       >
         {isEditing ? 'Edit your comment' : 'Add a comment'}
-      </h4>
+      </h2>
 
       <form onSubmit={onSubmit}>
         <MarkdownEditor
+          ariaLabelledBy="comment-form"
           content={commentText}
           onChange={setCommentText}
           rows={6}
@@ -97,17 +95,15 @@ export const CommentForm = ({
                        dark:from-blue-600 dark:to-purple-600
                        text-white font-semibold text-sm
                        hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                       hover:scale-105
                        transition-all duration-200 cursor-pointer 
-                       disabled:opacity-50 disabled:cursor-not-allowed 
-                       disabled:hover:scale-100 disabled:hover:shadow-none
+                       disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
                        min-w-[140px]"
               disabled={isSubmitting || isOverLimit}
             >
               {isSubmitting ? (
                 <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-solid border-white border-r-transparent align-[-0.125em]" />
               ) : (
-                isEditing ? 'Save Changes' : 'Post Comment'
+                isEditing ? 'Save changes' : 'Post comment'
               )}
             </button>
           </div>

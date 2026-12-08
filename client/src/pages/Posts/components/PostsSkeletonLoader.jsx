@@ -42,11 +42,6 @@ const PostSkeleton = () => {
         </div>
       </div>
 
-      {/* Decorative corner accent */}
-      <div className="absolute top-0 right-0 w-32 h-32 
-                    bg-gradient-to-br from-blue-500/5 to-purple-500/5
-                    dark:from-blue-500/10 dark:to-purple-500/10
-                    rounded-full blur-3xl -z-0" />
     </div>
   );
 };

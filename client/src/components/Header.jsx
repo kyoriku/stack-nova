@@ -57,7 +57,6 @@ const Header = () => {
     const active = isActive(path);
     return `flex items-center gap-2 px-3 py-2 rounded-xl font-semibold
             transition-all duration-200
-            focus:outline-none
             ${active
         ? 'bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800/30'
         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 border border-transparent'}`;
@@ -81,8 +80,7 @@ const Header = () => {
         className="flex items-center gap-1.5 px-2.5 h-10 rounded-xl 
                bg-gray-100 dark:bg-gray-700/50 
                hover:bg-gray-200 dark:hover:bg-gray-600/50
-               cursor-pointer transition-all duration-200
-               hover:scale-105"
+               cursor-pointer transition-all duration-200"
         aria-label={`Current theme: ${theme}. Click to change theme`}
         aria-expanded={showThemeMenu}
       >
@@ -232,7 +230,9 @@ const Header = () => {
             className="md:hidden p-2 rounded-xl 
                      hover:bg-gray-100 dark:hover:bg-gray-700/50 
                      transition-colors duration-200"
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
           >
             {isMenuOpen ? (
               <X size={24} className="text-gray-700 dark:text-gray-300" />
@@ -277,7 +277,7 @@ const Header = () => {
                            transition-all duration-200 cursor-pointer"
                 >
                   <LogOut size={18} />
-                  Logout
+                  Log out
                 </button>
               </>
             ) : (
@@ -302,7 +302,6 @@ const Header = () => {
                            dark:from-blue-600 dark:to-purple-600
                            text-white font-semibold
                            hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-500/40
-                           hover:scale-105
                            transition-all duration-200"
                 >
                   <UserPlus size={18} />
@@ -318,9 +317,9 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden flex flex-col space-y-2 pb-4 
+          <div id="mobile-nav" className="md:hidden flex flex-col space-y-2 pb-4 
                         fixed inset-x-0 top-16 
-                        bg-white/95 dark:bg-gray-800/95 backdrop-blur-md
+                        bg-white dark:bg-gray-800
                         shadow-xl dark:shadow-2xl dark:shadow-black/40
                         p-4 z-50 max-h-screen overflow-y-auto 
                         border-b-2 border-gray-200/60 dark:border-gray-700/60">
@@ -361,7 +360,7 @@ const Header = () => {
                            transition-all duration-200 cursor-pointer"
                 >
                   <LogOut size={18} />
-                  Logout
+                  Log out
                 </button>
               </>
             ) : (
