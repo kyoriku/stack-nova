@@ -14,16 +14,11 @@ async function generateSitemap(req) {
       return cachedSitemap;
     }
 
-    // Build the base URL from the request
-    let protocol = req.protocol;
-    const host = req.get('host');
-
-    // Force HTTPS in production
-    if (process.env.NODE_ENV === 'production') {
-      protocol = 'https';
-    }
-
-    const baseUrl = `${protocol}://${host}`;
+    // Use the canonical site URL in production. The Host header is client-controlled,
+    // and the result is cached for everyone.
+    const baseUrl = process.env.NODE_ENV === 'production'
+      ? 'https://stacknova.ca'
+      : `${req.protocol}://${req.get('host')}`;
 
     // Create a sitemap stream
     const sitemapStream = new SitemapStream({
