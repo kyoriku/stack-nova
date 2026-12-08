@@ -228,6 +228,9 @@ const postController = {
 
     // Only title and content are editable; never take ids or ownership from the request body
     const updateData = { title: req.body.title, content: req.body.content };
+    // Remember the current slug: a title change gives the post a new slug, and the
+    // cache entry under the old one would otherwise keep serving the old post
+    const oldSlug = post.slug;
 
     // If title is changing, generate new slug with retry logic
 
@@ -294,6 +297,9 @@ const postController = {
 
     // Clear relevant caches BEFORE sending response
     await clearCaches(post.id, userId, post.user.username);
+    if (oldSlug !== updatedPostWithDetails.slug) {
+      await redisService.clearPostCache(oldSlug, true);
+    }
 
     res.status(200).json({
       message: 'Post updated successfully',
