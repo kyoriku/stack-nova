@@ -26,7 +26,6 @@ A software engineer community platform where developers ask questions, share kno
 
 ## Table of Contents
 - [Technical Details](#technical-details)
-- [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Roadmap](#roadmap)
@@ -73,16 +72,6 @@ A software engineer community platform where developers ask questions, share kno
 - Sitemap generation for search engines
 - Remember Me option (30-day sessions)
 - XSS prevention via sanitization
-
-## Screenshots
-<details>
-<summary><b>View More Screenshots</b></summary>
-
-![Post Details](client/public/readme-screenshots/post.png)
-![User Dashboard](client/public/readme-screenshots/dashboard.png)
-![User Profile](client/public/readme-screenshots/profile.png)
-
-</details>
 
 ## Installation
 To run this project locally:
