@@ -243,6 +243,9 @@ const postController = {
             // First attempt: try clean slug
             newSlug = baseSlug;
           } else {
+            // Reset the instance after the failed save: otherwise Sequelize sees the
+            // excerpt the hook already set and leaves it out of the retried UPDATE
+            await post.reload();
             // Retry: find next available counter (excluding current post)
             const counter = await findNextCounter(baseSlug, post.id);
             newSlug = `${baseSlug}-${counter}`;
