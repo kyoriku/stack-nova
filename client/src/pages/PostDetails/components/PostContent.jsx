@@ -12,7 +12,7 @@ export const PostContent = ({ post, isOwner }) => {
   return (
     <article>
       <header className="mb-8">
-        <h1 className="text-[1.75rem] sm:text-4xl font-semibold tracking-tight leading-tight text-balance text-gray-900 dark:text-white">
+        <h1 className="page-title text-balance">
           {post.title}
         </h1>
 
