@@ -1,6 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { debounce } from 'lodash';
 import { SearchBar } from './components/SearchBar';
 import { Pagination } from './components/Pagination';
 import { PostsContainer } from './components/PostsContainer';
@@ -70,16 +69,19 @@ const Posts = () => {
     setSearchParams(params);
   };
 
-  // Debounced URL update function
-  const debouncedUpdateURL = useCallback(
-    debounce((term) => {
-      const params = term.trim() 
+  // Debounced URL update so typing doesn't push a history entry per keystroke
+  const urlTimerRef = useRef(null);
+  useEffect(() => () => clearTimeout(urlTimerRef.current), []);
+
+  const debouncedUpdateURL = (term) => {
+    clearTimeout(urlTimerRef.current);
+    urlTimerRef.current = setTimeout(() => {
+      const params = term.trim()
         ? buildURLParams(term.trim(), 1)
         : buildURLParams('', lastBrowsePage);
       setSearchParams(params);
-    }, 500),
-    [lastBrowsePage]
-  );
+    }, 500);
+  };
 
   // Handle search changes with instant results and debounced URL
   const handleSearchChange = (term) => {
@@ -89,6 +91,7 @@ const Posts = () => {
 
   // Handle clearing search
   const handleClearSearch = () => {
+    clearTimeout(urlTimerRef.current);
     setLocalSearchTerm('');
     const params = buildURLParams('', lastBrowsePage);
     setSearchParams(params);
