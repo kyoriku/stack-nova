@@ -1,6 +1,7 @@
 const express = require('express');
 const session = require('express-session');
 const cors = require('cors');
+const compression = require('compression');
 const path = require('path');
 require('dotenv').config({ path: `.env.${process.env.NODE_ENV || 'development'}` });
 const routes = require('./routes');
@@ -33,6 +34,10 @@ const corsOptions = {
 
 // Security headers
 app.use(getHelmetConfig(isProd));
+
+// Gzip responses before they leave the container. Railway bills egress, and the
+// feed (every post with its comments, for client-side search) is ~3x smaller gzipped
+app.use(compression());
 
 // Core middleware
 app.use(cors(corsOptions));
