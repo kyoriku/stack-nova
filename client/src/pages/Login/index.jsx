@@ -32,6 +32,12 @@ const Login = () => {
       setError('Google login failed. Please try again.');
     } else if (oauthError === 'oauth_cancelled') {
       setError('Google login was cancelled.');
+    } else if (oauthError === 'account_exists') {
+      setError('An account with this email already exists. Log in with your email and password.');
+    } else if (oauthError === 'oauth_unverified') {
+      setError("Your Google account's email address isn't verified, so it can't be used to sign in.");
+    } else if (oauthError === 'session_error') {
+      setError('Something went wrong signing you in. Please try again.');
     }
   }, [location]);
 

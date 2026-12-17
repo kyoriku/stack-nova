@@ -2,24 +2,22 @@ const router = require('express').Router();
 const passport = require('../config/passport');
 const userController = require('../controllers/userController');
 const { oauthLimiter } = require('../middleware/rateLimiter');
+const { createState, verifyState } = require('../utils/oauthState');
 
 // Google OAuth routes with rate limiting
 router.get('/google',
   oauthLimiter,
   (req, res, next) => {
-    // Pass the state parameter to passport
-    const state = req.query.state;
-    req.session.oauth_state = state; // Store state in session temporarily
-
     passport.authenticate('google', {
       scope: ['profile', 'email'],
-      state: state // Pass state to Google
+      state: createState(res, req.query.state)
     })(req, res, next);
   }
 );
 
 router.get('/google/callback',
   oauthLimiter,
+  verifyState,
   passport.authenticate('google', {
     failureRedirect: '/auth/failure',
     session: false
