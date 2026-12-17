@@ -62,7 +62,7 @@ A software engineer community platform where developers ask questions, share kno
 - Redis for server-side caching and sessions
 - React Query for client-side caching and prefetching
 - Performance benchmarking with perf_hooks
-- Load tested with k6 (50 concurrent users)
+- Load tested with k6 (30 concurrent users)
 
 **Features**
 - Search by title, content, author, date, or comments
@@ -70,7 +70,7 @@ A software engineer community platform where developers ask questions, share kno
 - User profiles with activity tracking
 - SEO-friendly URLs with automatic slug generation
 - Sitemap generation for search engines
-- Remember Me option (30-day sessions)
+- Remember Me option (7-day sessions)
 - XSS prevention via sanitization
 
 ## Installation
