@@ -155,8 +155,10 @@ const oauthLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   store: new RedisStore({ client: redisClient, prefix: 'rl:oauth:', sendCommand }),
+  // Google sign-in is a full-page navigation, not a fetch, so JSON would be shown
+  // as the page. Send the browser back to the login page to show the error there.
   handler: (req, res) => {
-    res.status(429).json({ message: 'Too many authentication attempts, please try again later.', code: 'RATE_LIMIT_EXCEEDED' });
+    res.redirect(`${process.env.CLIENT_URL}/login?error=rate_limited`);
   }
 });
 

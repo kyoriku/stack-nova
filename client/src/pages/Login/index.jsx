@@ -36,6 +36,8 @@ const Login = () => {
       setError('An account with this email already exists. Log in with your email and password.');
     } else if (oauthError === 'oauth_unverified') {
       setError("Your Google account's email address isn't verified, so it can't be used to sign in.");
+    } else if (oauthError === 'rate_limited') {
+      setError('Too many sign-in attempts. Please wait 15 minutes and try again.');
     } else if (oauthError === 'session_error') {
       setError('Something went wrong signing you in. Please try again.');
     }

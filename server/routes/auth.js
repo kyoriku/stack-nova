@@ -15,8 +15,9 @@ router.get('/google',
   }
 );
 
+// Not rate limited: each sign-in would count twice, and verifyState only passes
+// a callback that followed a (rate-limited) start in the same browser
 router.get('/google/callback',
-  oauthLimiter,
   verifyState,
   passport.authenticate('google', {
     failureRedirect: '/auth/failure',
