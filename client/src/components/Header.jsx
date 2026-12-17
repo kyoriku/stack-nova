@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { List, LayoutDashboard, LogIn, LogOut, Sun, Moon, Monitor, Menu, X, User, ChevronDown } from 'lucide-react';
+import { List, LayoutDashboard, LogIn, LogOut, Sun, Moon, Menu, X, User } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { usePrefetchUserProfile } from '../pages/PostDetails/hooks/usePrefetchUserProfile';
@@ -9,11 +9,9 @@ import { usePrefetchPosts } from '../pages/Posts/hooks/usePrefetchPosts';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showThemeMenu, setShowThemeMenu] = useState(false);
   const navRef = useRef(null);
-  const themeMenuRef = useRef(null);
   const location = useLocation();
-  const { theme, setTheme } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
   const { user, logout, isAuthenticated } = useAuth();
   const prefetchUserProfile = usePrefetchUserProfile();
   const prefetchDashboard = usePrefetchDashboard();
@@ -40,15 +38,11 @@ const Header = () => {
       if (navRef.current && !navRef.current.contains(event.target)) {
         setIsMenuOpen(false);
       }
-      if (themeMenuRef.current && !themeMenuRef.current.contains(event.target)) {
-        setShowThemeMenu(false);
-      }
     };
 
     const handleEscape = (event) => {
       if (event.key === 'Escape') {
         setIsMenuOpen(false);
-        setShowThemeMenu(false);
       }
     };
 
@@ -72,67 +66,15 @@ const Header = () => {
         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'}`;
   };
 
-  const THEMES = [
-    { value: 'light', label: 'Light', Icon: Sun },
-    { value: 'dark', label: 'Dark', Icon: Moon },
-    { value: 'auto', label: 'Auto', Icon: Monitor },
-  ];
-  const activeTheme = theme || 'auto';
-  const ActiveThemeIcon = THEMES.find((t) => t.value === activeTheme)?.Icon || Monitor;
-
-  const ThemeToggleDesktop = () => (
-    <div className="relative" ref={themeMenuRef}>
-      <button
-        onClick={() => setShowThemeMenu(!showThemeMenu)}
-        className="btn btn-ghost px-2.5"
-        aria-label={`Theme: ${activeTheme}. Change theme`}
-        aria-expanded={showThemeMenu}
-      >
-        <ActiveThemeIcon size={18} aria-hidden="true" />
-        <ChevronDown size={14} aria-hidden="true" />
-      </button>
-
-      {showThemeMenu && (
-        <div className="card absolute right-0 mt-2 w-36 p-1 shadow-lg z-50">
-          {THEMES.map(({ value, label, Icon }) => (
-            <button
-              key={value}
-              onClick={() => {
-                setTheme(value);
-                setShowThemeMenu(false);
-              }}
-              aria-pressed={activeTheme === value}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-left cursor-pointer transition-colors
-                ${activeTheme === value
-                  ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
-                  : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'}`}
-            >
-              <Icon size={16} aria-hidden="true" />
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-
-  const ThemeToggleMobile = () => (
-    <div className="flex gap-1 p-1 rounded-lg bg-gray-100 dark:bg-gray-800">
-      {THEMES.map(({ value, label, Icon }) => (
-        <button
-          key={value}
-          onClick={() => setTheme(value)}
-          aria-pressed={activeTheme === value}
-          className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-sm cursor-pointer transition-colors
-            ${activeTheme === value
-              ? 'bg-white text-gray-900 shadow-sm font-medium dark:bg-gray-700 dark:text-white'
-              : 'text-gray-600 dark:text-gray-400'}`}
-        >
-          <Icon size={16} aria-hidden="true" />
-          {label}
-        </button>
-      ))}
-    </div>
+  // Follows the system theme until clicked; switches to the other theme
+  const themeToggle = (
+    <button
+      onClick={toggleTheme}
+      className="btn btn-ghost px-2.5"
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+    </button>
   );
 
   const navLinks = (
@@ -181,27 +123,30 @@ const Header = () => {
             StackNova
           </Link>
 
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden btn btn-ghost p-2"
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav"
-          >
-            {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-          </button>
+          <div className="flex items-center gap-1 md:hidden">
+            {themeToggle}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="btn btn-ghost p-2"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav"
+            >
+              {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            </button>
+          </div>
 
           <div className="hidden md:flex items-center gap-0.5">
             {isAuthenticated ? (
               <>
                 {navLinks}
                 <div className="ml-1">
-                  <ThemeToggleDesktop />
+                  {themeToggle}
                 </div>
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <ThemeToggleDesktop />
+                {themeToggle}
                 <Link to="/login" className="btn btn-primary">
                   <LogIn size={16} aria-hidden="true" />
                   Sign in
@@ -227,9 +172,6 @@ const Header = () => {
                 </Link>
               </div>
             )}
-            <div className="mt-2">
-              <ThemeToggleMobile />
-            </div>
           </div>
         )}
       </nav>

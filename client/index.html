@@ -19,29 +19,18 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-chrome-512x512.png">
 
-  <!-- Dark mode script -->
+  <!-- Theme before first paint: a stored 'light' or 'dark' pick wins, otherwise follow
+       the system. ThemeContext keeps it in sync after the app loads. -->
   <script>
-    // Function to update theme
-    function updateTheme() {
-      const theme = localStorage.theme;
-      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-      if (theme === 'dark' || (theme === 'auto' && systemPrefersDark) || (!theme && systemPrefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
+    try {
+      var theme = localStorage.getItem('theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        localStorage.removeItem('theme'); // drops the old 'auto' value
+        theme = null;
       }
-    }
-
-    // Apply theme immediately
-    updateTheme();
-
-    // Listen for system theme changes (works for both 'auto' and no preference set)
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      if (!localStorage.theme || localStorage.theme === 'auto') {
-        updateTheme();
-      }
-    });
+      var dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    } catch (e) {}
   </script>
 </head>
 

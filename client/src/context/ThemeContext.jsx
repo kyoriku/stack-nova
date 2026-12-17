@@ -1,74 +1,61 @@
-// src/context/ThemeContext.jsx
 import { createContext, useContext, useEffect, useState } from 'react';
+
+// The site follows the system theme unless the visitor picks the other one.
+// A pick is stored in localStorage ('light' or 'dark'); no stored value means
+// "follow the system". index.html applies the same rule before first paint.
 
 const ThemeContext = createContext();
 
+const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
+
+const readOverride = () => {
+  try {
+    const theme = localStorage.getItem('theme');
+    return theme === 'light' || theme === 'dark' ? theme : null;
+  } catch {
+    return null; // storage unavailable
+  }
+};
+
+const writeOverride = (theme) => {
+  try {
+    if (theme) localStorage.setItem('theme', theme);
+    else localStorage.removeItem('theme');
+  } catch {
+    // storage unavailable: the choice lasts until reload
+  }
+};
+
 export const ThemeProvider = ({ children }) => {
-  // Initialize theme from localStorage, default to 'auto'
-  const [theme, setThemeState] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    // If no saved theme or saved theme is not one of our valid options, default to 'auto'
-    if (!savedTheme || !['light', 'dark', 'auto'].includes(savedTheme)) {
-      return 'auto';
-    }
-    return savedTheme;
+  const [isDark, setIsDark] = useState(() => {
+    const override = readOverride();
+    return override ? override === 'dark' : darkQuery().matches;
   });
 
-  // Function to update the DOM and localStorage
-  const updateDOM = (currentTheme) => {
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    // Determine if dark mode should be applied
-    const shouldBeDark =
-      currentTheme === 'dark' ||
-      (currentTheme === 'auto' && systemPrefersDark);
-
-    if (shouldBeDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
-
-  // Public function to change theme
-  const setTheme = (newTheme) => {
-    if (!['light', 'dark', 'auto'].includes(newTheme)) {
-      console.warn(`Invalid theme: ${newTheme}. Must be 'light', 'dark', or 'auto'.`);
-      return;
-    }
-
-    localStorage.setItem('theme', newTheme);
-    setThemeState(newTheme);
-    updateDOM(newTheme);
-  };
-
-  // Apply theme on mount and when theme changes
   useEffect(() => {
-    updateDOM(theme);
-  }, [theme]);
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
 
-  // Listen for system theme changes (only matters when theme is 'auto')
+  // Follow system changes while there's no override
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleSystemThemeChange = () => {
-      // Only update if we're in auto mode
-      if (theme === 'auto') {
-        updateDOM('auto');
-      }
+    const query = darkQuery();
+    const handleChange = () => {
+      if (!readOverride()) setIsDark(query.matches);
     };
+    query.addEventListener('change', handleChange);
+    return () => query.removeEventListener('change', handleChange);
+  }, []);
 
-    // Add listener for system theme changes
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-
-    // Cleanup
-    return () => {
-      mediaQuery.removeEventListener('change', handleSystemThemeChange);
-    };
-  }, [theme]);
+  const toggleTheme = () => {
+    const next = !isDark;
+    // Picking what the system already uses clears the override, so the site
+    // follows the system again
+    writeOverride(next === darkQuery().matches ? null : next ? 'dark' : 'light');
+    setIsDark(next);
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
