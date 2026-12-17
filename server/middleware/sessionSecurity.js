@@ -45,7 +45,7 @@ const sessionSecurity = (req, res, next) => {
     });
 
     return next(new AppError(
-      'Session security check failed. Please log in again.',
+      'Session security check failed. Please sign in again.',
       401,
       ERROR_CODES.SESSION_SECURITY_VIOLATION
     ));

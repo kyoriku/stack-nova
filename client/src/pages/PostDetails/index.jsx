@@ -252,10 +252,10 @@ const PostDetails = () => {
         />
       ) : (
         <div className="card mt-10 px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-700 dark:text-gray-300">Log in to join the discussion.</p>
+          <p className="text-gray-700 dark:text-gray-300">Sign in to join the discussion.</p>
           <div className="flex gap-2">
             <Link to="/login" state={{ from: location.pathname }} className="btn btn-secondary">
-              Log in
+              Sign in
             </Link>
             <Link to="/signup" state={{ from: location.pathname }} className="btn btn-primary">
               Sign up
