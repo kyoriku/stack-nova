@@ -194,7 +194,7 @@ const Header = () => {
           <div className="hidden md:flex items-center gap-0.5">
             {isAuthenticated ? navLinks : (
               <div className="flex items-center gap-2">
-                <Link to="/login" className="btn btn-secondary">
+                <Link to="/login" className="btn btn-primary">
                   <LogIn size={16} aria-hidden="true" />
                   Sign in
                 </Link>
@@ -216,7 +216,7 @@ const Header = () => {
           >
             {isAuthenticated ? navLinks : (
               <div className="flex flex-col gap-2">
-                <Link to="/login" className="btn btn-secondary py-2.5">
+                <Link to="/login" className="btn btn-primary py-2.5">
                   <LogIn size={16} aria-hidden="true" />
                   Sign in
                 </Link>
