@@ -35,7 +35,7 @@ const Privacy = () => (
     <h2>Cookies and local storage</h2>
     <ul>
       <li>
-        One cookie, <code>sessionId</code>, keeps you logged in. It is only set when you log in and
+        One cookie, <code>sessionId</code>, keeps you signed in. It is only set when you sign in and
         expires after 24 hours of inactivity, or 7 days if you tick Remember me.
       </li>
       <li>

@@ -34,7 +34,7 @@ export const useCrossTabs = (isAuthenticated, onLogout) => {
       try {
         broadcastChannelRef.current.postMessage({
           type: 'LOGOUT',
-          message: message || 'Your session has expired. Please log in again.'
+          message: message || 'Your session has expired. Please sign in again.'
         });
       } catch (error) {
         console.error('Broadcast logout failed:', error);

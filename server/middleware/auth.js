@@ -4,7 +4,7 @@ const ERROR_CODES = require('../constants/errorCodes');
 const withAuth = (req, res, next) => {
   if (!req.session.logged_in) {
     return next(new AppError(
-      'Please log in first',
+      'Please sign in first',
       401,
       ERROR_CODES.UNAUTHORIZED
     ));

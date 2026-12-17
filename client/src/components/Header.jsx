@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { List, LayoutDashboard, LogIn, LogOut, Sun, Moon, Monitor, Menu, X, User, UserPlus, ChevronDown } from 'lucide-react';
+import { List, LayoutDashboard, LogIn, LogOut, Sun, Moon, Monitor, Menu, X, User, ChevronDown } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { usePrefetchUserProfile } from '../pages/PostDetails/hooks/usePrefetchUserProfile';
@@ -161,7 +161,7 @@ const Header = () => {
         className={`${linkClasses('')} cursor-pointer`}
       >
         <LogOut size={18} aria-hidden="true" className="md:hidden" />
-        Log out
+        Sign out
       </button>
     </>
   );
@@ -196,11 +196,7 @@ const Header = () => {
               <div className="flex items-center gap-2">
                 <Link to="/login" className="btn btn-secondary">
                   <LogIn size={16} aria-hidden="true" />
-                  Log in
-                </Link>
-                <Link to="/signup" className="btn btn-primary">
-                  <UserPlus size={16} aria-hidden="true" />
-                  Sign up
+                  Sign in
                 </Link>
               </div>
             )}
@@ -222,11 +218,7 @@ const Header = () => {
               <div className="flex flex-col gap-2">
                 <Link to="/login" className="btn btn-secondary py-2.5">
                   <LogIn size={16} aria-hidden="true" />
-                  Log in
-                </Link>
-                <Link to="/signup" className="btn btn-primary py-2.5">
-                  <UserPlus size={16} aria-hidden="true" />
-                  Sign up
+                  Sign in
                 </Link>
               </div>
             )}

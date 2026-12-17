@@ -29,11 +29,11 @@ const Login = () => {
     const oauthError = urlParams.get('error');
 
     if (oauthError === 'oauth_failed') {
-      setError('Google login failed. Please try again.');
+      setError('Google sign-in failed. Please try again.');
     } else if (oauthError === 'oauth_cancelled') {
-      setError('Google login was cancelled.');
+      setError('Google sign-in was cancelled.');
     } else if (oauthError === 'account_exists') {
-      setError('An account with this email already exists. Log in with your email and password.');
+      setError('An account with this email already exists. Sign in with your email and password.');
     } else if (oauthError === 'oauth_unverified') {
       setError("Your Google account's email address isn't verified, so it can't be used to sign in.");
     } else if (oauthError === 'rate_limited') {
@@ -89,18 +89,18 @@ const Login = () => {
   return (
     <>
       <SEO
-        title="Log in"
-        description="Log in to your StackNova account to post questions, share solutions, and engage with the developer community."
+        title="Sign in"
+        description="Sign in to your StackNova account to post questions, share solutions, and engage with the developer community."
         canonicalPath="/login"
         noIndex={true}
       />
 
       <AuthCard
-        title="Log in"
+        title="Sign in"
         subtitle="Welcome back to StackNova"
-        googleText="Log in with Google"
+        googleText="Sign in with Google"
         returnPath={returnPath}
-        footer={<>New to StackNova? <Link to="/signup" state={location.state} className="link">Create an account</Link></>}
+        footer={<>Don't have an account? <Link to="/signup" state={location.state} className="link">Sign up</Link></>}
       >
         {sessionMessage && (
           <div role="status" className="alert-warning flex items-start gap-2">
@@ -152,7 +152,7 @@ const Login = () => {
           {error && <div role="alert" className="alert-error">{error}</div>}
 
           <button type="submit" disabled={isLoading} className="btn btn-primary w-full py-2.5">
-            {isLoading ? <span className="spinner" aria-label="Logging in" /> : 'Log in'}
+            {isLoading ? <span className="spinner" aria-label="Signing in" /> : 'Sign in'}
           </button>
         </form>
       </AuthCard>

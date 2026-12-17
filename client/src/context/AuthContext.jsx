@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
       try {
         broadcastChannelRef.current.postMessage({
           type: 'LOGOUT',
-          message: message || 'Your session has expired. Please log in again.'
+          message: message || 'Your session has expired. Please sign in again.'
         });
       } catch (error) {
         console.error('Broadcast failed:', error);
@@ -82,7 +82,7 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setIsAuthenticated(false);
 
-    sessionStorage.setItem('loginMessage', message || 'Your session has expired. Please log in again.');
+    sessionStorage.setItem('loginMessage', message || 'Your session has expired. Please sign in again.');
 
     if (isProtectedRoute(location.pathname)) {
       navigate('/login', { replace: true });
