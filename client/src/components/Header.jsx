@@ -192,17 +192,22 @@ const Header = () => {
           </button>
 
           <div className="hidden md:flex items-center gap-0.5">
-            {isAuthenticated ? navLinks : (
+            {isAuthenticated ? (
+              <>
+                {navLinks}
+                <div className="ml-1">
+                  <ThemeToggleDesktop />
+                </div>
+              </>
+            ) : (
               <div className="flex items-center gap-2">
-                <Link to="/login" className="btn btn-secondary">
+                <ThemeToggleDesktop />
+                <Link to="/login" className="btn btn-primary">
                   <LogIn size={16} aria-hidden="true" />
                   Sign in
                 </Link>
               </div>
             )}
-            <div className="ml-1">
-              <ThemeToggleDesktop />
-            </div>
           </div>
         </div>
 
@@ -216,7 +221,7 @@ const Header = () => {
           >
             {isAuthenticated ? navLinks : (
               <div className="flex flex-col gap-2">
-                <Link to="/login" className="btn btn-secondary py-2.5">
+                <Link to="/login" className="btn btn-primary py-2.5">
                   <LogIn size={16} aria-hidden="true" />
                   Sign in
                 </Link>
