@@ -369,31 +369,10 @@ const userController = {
   // Handle Google OAuth callback
   googleCallback: asyncHandler(async (req, res, next) => {
     const { id, emails, photos, displayName } = req.user;
-    const email = normalizeEmail(emails[0].value);
-
-    // Extract return path from state parameter
-    let returnPath = '/dashboard';
-    try {
-      const state = req.query.state || req.session.oauth_state;
-      if (state) {
-        const decodedState = JSON.parse(atob(state));
-        // The state comes from the query string, so anyone can craft it. Only a
-        // same-site path is allowed: "@evil.com" or ".evil.com" appended to
-        // CLIENT_URL would otherwise send the user to another host.
-        const requested = decodedState.returnPath;
-        returnPath = typeof requested === 'string' && requested.startsWith('/') ? requested : '/dashboard';
-
-        const maxAge = 10 * 60 * 1000;
-        if (decodedState.timestamp && (Date.now() - decodedState.timestamp > maxAge)) {
-          console.warn('OAuth state parameter expired');
-          returnPath = '/dashboard';
-        }
-      }
-      delete req.session.oauth_state;
-    } catch (err) {
-      console.warn('Failed to decode OAuth state parameter:', err.message);
-      returnPath = '/dashboard';
-    }
+    const email = emails?.[0]?.value ? normalizeEmail(emails[0].value) : null;
+    // Checked by verifyState in routes/auth.js before the code exchange
+    const returnPath = req.oauthReturnPath || '/dashboard';
+    const fail = (code) => res.redirect(`${process.env.CLIENT_URL}/login?error=${code}`);
 
     // Check if user already exists with this Google ID
     let userData = await User.findOne({
@@ -404,38 +383,32 @@ const userController = {
     });
 
     if (!userData) {
-      const existingUser = await User.findOne({ where: { email } });
-
-      if (existingUser && existingUser.auth_provider === 'local') {
-        await existingUser.update({
-          oauth_id: id,
-          auth_provider: 'google',
-          avatar_url: photos[0]?.value,
-          display_name: displayName
-        });
-        userData = existingUser;
-        await redisService.clearUserProfileCache(userData.username);
-      } else if (!existingUser) {
-        const uniqueUsername = await generateUniqueUsername(email, displayName);
-
-        userData = await User.create({
-          username: uniqueUsername,
-          email: email,
-          auth_provider: 'google',
-          oauth_id: id,
-          avatar_url: photos[0]?.value,
-          display_name: displayName,
-          password: null
-        });
-
-        await redisService.clearUserProfileCache(userData.username);
-      } else {
-        throw new AppError(
-          'An account with this email already exists',
-          400,
-          ERROR_CODES.EMAIL_ALREADY_EXISTS
-        );
+      // Only an address Google has verified can create an account
+      const verified = emails?.[0]?.verified;
+      if (!email || (verified !== true && verified !== 'true')) {
+        return fail('oauth_unverified');
       }
+
+      // Never link into an existing account. Signup doesn't verify email, so the
+      // account may have been registered by someone else who still knows its password.
+      const existingUser = await User.findOne({ where: { email } });
+      if (existingUser) {
+        return fail('account_exists');
+      }
+
+      const uniqueUsername = await generateUniqueUsername(email, displayName);
+
+      userData = await User.create({
+        username: uniqueUsername,
+        email: email,
+        auth_provider: 'google',
+        oauth_id: id,
+        avatar_url: photos?.[0]?.value,
+        display_name: displayName,
+        password: null
+      });
+
+      await redisService.clearUserProfileCache(userData.username);
     }
 
     // Regenerate session ID after OAuth login
