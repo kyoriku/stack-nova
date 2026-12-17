@@ -10,7 +10,9 @@ const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'lax',
-  path: '/auth/google',
+  // The auth routes are mounted at both /auth and /api/auth, and the client starts
+  // sign-in under /api, so a narrower path would never reach the callback
+  path: '/',
 };
 const MAX_AGE_MS = 10 * 60 * 1000;
 const DEFAULT_RETURN_PATH = '/dashboard';
